@@ -30,7 +30,7 @@ CMD ["python", "-m", "app"]
 
 # The same app with the extra scanners: docker build --target app-with-engines .
 FROM zricethezav/gitleaks:v8.30.0 AS gitleaks
-FROM trufflesecurity/trufflehog:3.92.0 AS trufflehog
+FROM trufflesecurity/trufflehog:3.100.2 AS trufflehog
 FROM app AS app-with-engines
 USER root
 COPY --from=gitleaks /usr/bin/gitleaks /usr/local/bin/gitleaks
