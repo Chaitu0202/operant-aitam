@@ -1,0 +1,1 @@
+{"schema_version":1,"app_id":"com.operant.eyes","version":"0.1.0","title":"Operant Eyes","asset_manifest":"assets/manifest.json","launch_asset":"launch","threading":"none","sources":["src/main.cpp"],"requirements":{"schema_version":1,"display":{"layouts":["landscape"],"min_width":296,"min_height":240},"required":[],"optional":[],"any_of":[],"services":{}}}

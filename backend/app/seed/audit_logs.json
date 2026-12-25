@@ -1,0 +1,132 @@
+[
+  {
+    "id": "aud-01",
+    "timestamp": "{{scan:194|stamp}}",
+    "actor": "Shodhan",
+    "actorType": "ai_employee",
+    "action": "Fixes ready for review",
+    "target": "services/billing/config.ts",
+    "outcome": "escalated",
+    "detail": "Waiting for an administrator to approve them."
+  },
+  {
+    "id": "aud-02",
+    "timestamp": "{{scan:102|stamp}}",
+    "actor": "Satya",
+    "actorType": "ai_employee",
+    "action": "Example key cleared",
+    "target": ".env.example",
+    "outcome": "allowed",
+    "detail": "This is the sample key from the AWS documentation."
+  },
+  {
+    "id": "aud-03",
+    "timestamp": "{{scan:88|stamp}}",
+    "actor": "Guhya",
+    "actorType": "ai_employee",
+    "action": "Keys hidden",
+    "target": "meridian-commerce-platform",
+    "outcome": "masked",
+    "detail": "Key values were hidden before the results were saved."
+  },
+  {
+    "id": "aud-04",
+    "timestamp": "{{scan:9|stamp}}",
+    "actor": "Sutradhar",
+    "actorType": "ai_employee",
+    "action": "Security check started",
+    "target": "meridian-commerce-platform",
+    "outcome": "allowed",
+    "detail": "Requested by Kavya Sharma before the 2.4.2 release."
+  },
+  {
+    "id": "aud-05",
+    "timestamp": "{{scan:-264|stamp}}",
+    "actor": "Kavya Sharma",
+    "actorType": "administrator",
+    "action": "Signed in",
+    "target": "NETRA",
+    "outcome": "allowed",
+    "detail": "Chrome on Windows, Pune."
+  },
+  {
+    "id": "aud-06",
+    "timestamp": "{{ago:1,18,2,41|stamp}}",
+    "actor": "Prahari",
+    "actorType": "ai_employee",
+    "action": "New commit checked",
+    "target": "e61b0d4",
+    "outcome": "allowed",
+    "detail": "No secrets in the cart totals change."
+  },
+  {
+    "id": "aud-07",
+    "timestamp": "{{ago:1,15,27,8|stamp}}",
+    "actor": "Dhruv Patel",
+    "actorType": "administrator",
+    "action": "Report downloaded",
+    "target": "Weekly security summary",
+    "outcome": "masked",
+    "detail": "Key values are hidden in the file."
+  },
+  {
+    "id": "aud-08",
+    "timestamp": "{{ago:2,11,12,55|stamp}}",
+    "actor": "Prahari",
+    "actorType": "ai_employee",
+    "action": "New commit checked",
+    "target": "93fa27c",
+    "outcome": "allowed",
+    "detail": "Sign-in limit added. No new issues."
+  },
+  {
+    "id": "aud-09",
+    "timestamp": "{{ago:2,9,40,19|stamp}}",
+    "actor": "Michael Okafor",
+    "actorType": "administrator",
+    "action": "Integration requested",
+    "target": "Google Cloud Platform",
+    "outcome": "escalated",
+    "detail": "Waiting for the cloud team to approve read access."
+  },
+  {
+    "id": "aud-10",
+    "timestamp": "{{ago:3,14,31,2|stamp}}",
+    "actor": "Megha",
+    "actorType": "ai_employee",
+    "action": "Deployment reviewed",
+    "target": "infra/k8s/payments-deploy.yaml",
+    "outcome": "escalated",
+    "detail": "The payments container runs with more access than it needs."
+  },
+  {
+    "id": "aud-11",
+    "timestamp": "{{ago:4,16,5,37|stamp}}",
+    "actor": "Kavya Sharma",
+    "actorType": "administrator",
+    "action": "Integration paused and resumed",
+    "target": "Slack",
+    "outcome": "allowed",
+    "detail": "Paused for 20 minutes during channel clean-up."
+  },
+  {
+    "id": "aud-12",
+    "timestamp": "{{ago:5,10,18,44|stamp}}",
+    "actor": "Niti",
+    "actorType": "ai_employee",
+    "action": "Approval records checked",
+    "target": "SOC 2 evidence",
+    "outcome": "allowed",
+    "detail": "Two older approvals were missing a reviewer name."
+  },
+  {
+    "id": "aud-13",
+    "timestamp": "{{ago:8,9,58,13|stamp}}",
+    "actor": "Smriti",
+    "actorType": "ai_employee",
+    "action": "Deleted key still in history",
+    "target": "7c04e12",
+    "outcome": "escalated",
+    "detail": "The Slack token should be replaced, not only deleted."
+  }
+]

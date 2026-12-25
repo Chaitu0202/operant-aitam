@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "sdk_version": "0.17.0",
+  "toolchain_id": "windows-x64-14b0c01b909a3fab",
+  "manifest_sha256": "f88de2368fbfddf31521561d97eb82d1a079cc5e27441cf91aaea75dcc05630c",
+  "external_toolchain": false
+}

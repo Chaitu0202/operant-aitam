@@ -1,0 +1,328 @@
+{
+  "name": "NETRA: release gate",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Release gate\nA CI job posts `{ \"repository\": \"owner/name\" }`. The repository is scanned again. The answer is 200 when nothing critical or high was found, and 422 when something was.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "decc23ab-bae2-5c9e-980e-e0a63579fb7e",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "netra-release-gate",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "51046987-3490-566e-877d-e3acc37d2cff",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "24236185-b5f1-51b0-9227-a8f241579d7b"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.NETRA_URL }}/api/state",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b848b55a-24c6-523f-a437-54c111b4e1e7",
+      "name": "Read workspace",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const wanted = String($('Webhook').first().json.body.repository || '').toLowerCase();\nconst repo = $input.first().json.repositories.find((r) => r.name.toLowerCase() === wanted);\nreturn [{ json: { found: Boolean(repo), repositoryId: repo?.id ?? null, repository: wanted } }];"
+      },
+      "id": "9bb47bdc-9f69-587e-b354-804c5bd86569",
+      "name": "Find repository",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "92295fbf-c7d2-5b97-8450-7320f1aab300",
+      "name": "Is connected",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NETRA_URL }}/api/scan/analyze",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {
+          "timeout": 120000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ repositoryId: $json.repositoryId }) }}"
+      },
+      "id": "5ae5550b-925b-54f5-b5f9-60a2ccc65c74",
+      "name": "Scan again",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        -100
+      ],
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const scan = $input.first().json.scan;\nconst pass = scan.criticalCount + scan.highCount === 0;\nreturn [{ json: { pass, critical: scan.criticalCount, high: scan.highCount, medium: scan.mediumCount } }];"
+      },
+      "id": "0ccf13f8-dbc8-5fcf-8368-33b339699f86",
+      "name": "Decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.pass }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "87ee52ca-26c7-55a3-a365-63b63d4c53f8",
+      "name": "Passed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "318bbf7c-2aa2-5a1a-bc4a-720dc8df99b2",
+      "name": "Allow release",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "44f1e926-5f78-504b-bf92-dff04fc662ed",
+      "name": "Stop release",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ pass: false, error: 'Connect this repository in NETRA first.' }) }}",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "id": "14fc5077-e31e-5b69-a7c4-89a7d1121a13",
+      "name": "Unknown repository",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read workspace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read workspace": {
+      "main": [
+        [
+          {
+            "node": "Find repository",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find repository": {
+      "main": [
+        [
+          {
+            "node": "Is connected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is connected": {
+      "main": [
+        [
+          {
+            "node": "Scan again",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unknown repository",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan again": {
+      "main": [
+        [
+          {
+            "node": "Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide": {
+      "main": [
+        [
+          {
+            "node": "Passed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passed": {
+      "main": [
+        [
+          {
+            "node": "Allow release",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop release",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,40 @@
+/* Choosing the team, between the plan and the workspace */
+.matching{max-width:640px;padding:clamp(40px,10vh,110px) 0}
+.matching ol{list-style:none;margin:32px 0;padding:0;display:grid;gap:16px;font-size:18px}
+.matching li{display:flex;align-items:center;gap:12px;color:var(--o-ink-3)}
+.matching li:is(.now,.done){color:var(--o-ink);font-weight:550}
+.strWrap .matching li svg{width:20px;height:20px;color:var(--o-brand-ink)}
+.matching li:not(.now):not(.done) svg{opacity:.35}
+.matching .now svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.matchRow{display:flex;flex-wrap:wrap;gap:8px}
+.matchRow .symbol{font-size:14px;font-weight:550;transition:opacity .35s,transform .35s}
+.matchRow .out{opacity:.22;transform:scale(.86)}
+.candidates{display:grid;gap:14px}
+.strGrid .candidate{display:block;padding:22px 24px;border:1px solid var(--o-line);border-radius:var(--o-r-lg);background:var(--o-surface);transition:border-color .2s,box-shadow .2s,opacity .2s}
+.strGrid .candidate.yes{border-color:var(--o-brand);box-shadow:inset 0 0 0 1px var(--o-brand)}
+.strGrid .candidate.no :is(.candidateHead,.candidateTask){opacity:.55}
+.candidateHead{display:flex;align-items:center;gap:14px}
+.candidateHead .symbol{width:48px;height:48px;font-size:17px;font-weight:550}
+.strGrid .candidateHead h2{margin:0;font-size:20px}
+.strGrid .candidateHead small{text-align:left;font-size:14px;margin:2px 0 0}
+.candidateTask{margin:16px 0;font-size:15px}
+.candidateTask strong{font-weight:580}
+.strGrid .candidate .candidateTask p{font-size:15px;margin-top:3px}
+.candidateFoot{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--o-line)}
+.candidateFoot label{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;font-size:14px;color:var(--o-ink-2)}
+.candidateFoot select{min-width:0;max-width:230px;height:42px;padding:0 10px;border:1px solid var(--o-line-strong);border-radius:var(--o-r);background:var(--o-surface);color:var(--o-ink);text-overflow:ellipsis}
+.strGrid .candidate .candidateFoot button{display:flex;align-items:center;width:auto;min-height:42px;padding:0 18px;border:1px solid var(--o-line-strong);color:var(--o-ink)}
+.strGrid .candidate .candidateFoot .approve{background:var(--o-brand);border-color:var(--o-brand);color:#fff}
+.strGrid .candidate .candidateFoot .approve:hover{background:var(--o-brand-hover)}
+.strGrid .candidate .candidateFoot .approve[aria-pressed=true]{background:var(--o-brand-soft);color:var(--o-brand-ink)}
+.strGrid .candidate .candidateFoot .secondary[aria-pressed=true]{background:var(--o-sunken)}
+.seats{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.seats li{display:flex;align-items:center;gap:12px;color:var(--o-ink-2)}
+.seats .symbol{border:1px dashed var(--o-line-strong);font-size:14px;font-weight:550}
+.seats .filled{color:var(--o-ink);font-weight:550}
+.seats .filled .symbol{border-color:transparent;animation:seat .3s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes seat{from{transform:scale(.6)}}
+.strGrid aside>small+small{margin-top:8px}
+@media(max-width:600px){.strGrid .candidate{padding:18px}.candidateFoot{flex-wrap:wrap}.candidateFoot label{width:100%}.candidateFoot select{flex:1;max-width:none}.strGrid .candidate .candidateFoot button{flex:1}}
+@media(prefers-reduced-motion:reduce){.matching .now svg,.seats .filled .symbol{animation:none}}

@@ -1,0 +1,206 @@
+{
+  "name": "NETRA: alert response",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Alert response\nNETRA calls this when it finds a new critical or high issue. It answers at once, runs the **secret-response** operator and posts an ordered plan.\n\nPut the production URL in N8N_WEBHOOK_URL.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "decc23ab-bae2-5c9e-980e-e0a63579fb7e",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "netra-alert",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "51046987-3490-566e-877d-e3acc37d2cff",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "d2af189f-09b7-5495-b7c1-b395e7e345fb"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ accepted: true }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "0d153837-839c-533b-9b54-89b8fd293356",
+      "name": "Accept",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $('Webhook').item.json.body.source === 'netra' && $('Webhook').item.json.body.title.includes('serious') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "4756fecf-7ebb-5681-b874-26c107782700",
+      "name": "Is a real alert",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NETRA_URL }}/api/operators/secret-response/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "98bf4cde-5552-5f62-a878-4d3cb1834a99",
+      "name": "Run key response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const safe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst alert = $('Webhook').first().json.body;\nconst r = $input.first().json;\nconst lines = [`*${safe(alert.title)}*`, ...alert.lines.map((l) => `• ${safe(l)}`), '', safe(r.summary), ...r.nextSteps.map((s, i) => `${i + 1}. ${safe(s)}`), '', 'Approve or reject fixes in NETRA.'];\nreturn [{ json: { text: lines.join('\\n') } }];"
+      },
+      "id": "385e0f35-010b-5764-88ef-58513e94f45d",
+      "name": "Write message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "62f0e3c5-3d38-589c-88ec-3eb8014af234",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Accept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept": {
+      "main": [
+        [
+          {
+            "node": "Is a real alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is a real alert": {
+      "main": [
+        [
+          {
+            "node": "Run key response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run key response": {
+      "main": [
+        [
+          {
+            "node": "Write message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

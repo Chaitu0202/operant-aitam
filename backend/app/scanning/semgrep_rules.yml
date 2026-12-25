@@ -1,0 +1,21 @@
+# Local rules, so scans work offline and no code leaves the computer.
+rules:
+  - id: python-shell-injection
+    languages: [python]
+    severity: ERROR
+    message: A command is run through the shell, so input could change what it does.
+    patterns:
+      - pattern: subprocess.$CALL(..., shell=True, ...)
+      - pattern-not: subprocess.$CALL("...", shell=True, ...)
+  - id: node-command-injection
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Text is joined into a command, so input could change what it does.
+    pattern-either:
+      - pattern: exec($A + $B, ...)
+      - pattern: exec(`...${$X}...`, ...)
+  - id: python-unsafe-yaml-load
+    languages: [python]
+    severity: WARNING
+    message: yaml.load can create any object. Use yaml.safe_load.
+    pattern: yaml.load($DATA)

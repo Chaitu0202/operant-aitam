@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "app_id": "local.cooperant",
+  "version": "0.3.0",
+  "title": "Co-Operant",
+  "threading": "none",
+  "sources": [
+    "src/main.cpp"
+  ],
+  "requirements": {
+    "schema_version": 1,
+    "display": {
+      "layouts": [
+        "square",
+        "portrait",
+        "landscape"
+      ],
+      "min_width": 240,
+      "min_height": 240
+    },
+    "required": ["input.touch"],
+    "optional": ["audio.output"],
+    "any_of": [],
+    "services": {}
+  }
+}

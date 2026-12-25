@@ -1,0 +1,44 @@
+.strWrap{width:min(91%,1140px);margin:auto;padding:32px 0 60px;overflow-wrap:anywhere}
+.strSteps,.strSteps b,.strMeta,.strMeta span,.strGrid header,.strGrid dt,.strGrid button,.strActions{display:flex;align-items:center;gap:8px}
+.strSteps{font-size:13px;color:var(--o-ink-2);margin-bottom:21px;gap:14px}
+.strSteps i{width:42px;height:1px;background:var(--o-line)}
+.strSteps b,.strSteps strong{font-weight:550}
+.strWrap svg{width:16px;height:16px;flex:none;stroke-width:1.8}
+.strSteps b svg{background:var(--o-brand-soft);border-radius:50%;padding:3px;stroke-width:3;width:20px;height:20px}
+.strSteps strong{color:var(--o-brand-ink);background:var(--o-brand-soft);padding:6px 12px;border-radius:20px}
+.strategy h1{font-size:clamp(36px,4vw,54px);margin:0 0 9px}
+.strWrap p{margin:0;color:var(--o-ink-2);line-height:1.5}
+.strGrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start;margin-top:26px;font-size:15px}
+.strGrid section,.strGrid aside{background:var(--o-surface);border-radius:21px;border:1px solid var(--o-line);box-shadow:0 5px 18px #35302105;padding:0 26px}
+.strGrid article{display:grid;grid-template-columns:44px 1fr 32px;gap:16px;padding:20px 0;position:relative}
+.strGrid article+article{border-top:1px solid var(--o-line)}
+.strIcon,.strGrid header strong{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--o-brand-soft);color:var(--o-brand-ink)}
+.strIcon svg,.strGo svg{width:21px;height:21px}
+.strGrid article:nth-child(2) .strIcon{background:var(--o-sunken);color:var(--o-warn)}
+.strGrid article:nth-child(3) .strIcon{background:var(--o-brand-soft);color:var(--o-brand-ink)}
+.strGrid article:nth-child(4) .strIcon{background:var(--o-brand-soft);color:var(--o-ink-3)}
+.strMeta{text-transform:uppercase;font-size:11px;font-weight:650;letter-spacing:.09em;color:var(--o-ink-2);flex-wrap:wrap;gap:12px}
+.strMeta span{font-size:12px;letter-spacing:0;text-transform:none;color:var(--o-ink-2);font-weight:500;gap:5px}
+.strMeta span svg{width:13px}
+.strGrid h2{font-size:20px;letter-spacing:-.035em;line-height:1.25;margin:5px 0;font-weight:580}
+.strGrid button{justify-content:center;color:var(--o-brand-ink);font-weight:550;font-size:14px;border-radius:10px;min-height:34px}
+.strGrid article>button{align-self:start;background:var(--o-paper);border:1px solid var(--o-line)}
+.strGrid button:hover,.options button:hover{background:var(--o-brand-soft)}
+.strGrid aside{position:sticky;top:18px;padding:25px;background:linear-gradient(150deg,var(--o-brand-soft),var(--o-sunken));border-color:var(--o-line)}
+.strGrid header{gap:14px}
+.strGrid header strong{background:var(--o-brand);color:white;font:italic 28px Georgia;flex:none}
+.strGrid header h2{font-size:23px;margin:0}
+.strGrid header p,.strGrid dt{font-size:13px;color:var(--o-ink-2)}
+.strGrid dl{margin:20px 0 9px;border-block:1px solid var(--o-line);padding:17px 0;display:grid;gap:15px}
+.strGrid dd{margin:3px 0 0 24px;font-weight:530}
+.strGrid .strGo,.strActions button:last-child{width:100%;background:var(--o-brand);color:white;min-height:50px;margin:16px 0 12px;font-size:16px}
+.strGrid .strGo:hover,.strActions button:last-child:hover,.nextRow .solid:hover{background:var(--o-brand)}
+.strGrid small{display:block;text-align:center;line-height:1.5;color:var(--o-ink-2)}
+.strActions{justify-content:end}.strActions button:last-child{width:auto;padding:0 15px;margin:0;font-size:14px;min-height:38px}
+.intake :is(button,input,textarea):focus-visible,.launchPlan button:focus-visible{outline:3px solid var(--o-brand-ink);outline-offset:3px}
+.intake button:disabled{opacity:.52;cursor:default}
+.interview form,.interview aside,.strGrid article>div{min-width:0}
+.options button:last-child:nth-child(odd){grid-column:1/-1}
+.launchPlan article div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:950px){.strGrid{grid-template-columns:1fr}.strGrid aside{position:static}.strWrap{max-width:740px}}
+@media(max-width:600px){.strWrap{padding-top:20px}.strSteps{gap:5px;font-size:11px;justify-content:space-between}.strSteps i{width:9px}.strSteps b{gap:3px}.strSteps strong{padding:5px}.strGrid section{padding:0 16px}.strGrid article{display:block;padding:17px 0}.strGrid article>button{position:absolute;top:16px;right:0;width:34px}.strIcon{display:none}.strMeta{padding-right:36px}.strGrid h2{font-size:18px;margin:9px 30px 7px 0}.interview{padding:24px 0}.interview aside{display:none}.intake h1{font-size:34px}}

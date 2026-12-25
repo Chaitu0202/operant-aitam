@@ -1,0 +1,201 @@
+[
+  {
+    "id": "repo-core-commerce",
+    "name": "meridian-commerce-platform",
+    "provider": "GitHub",
+    "branch": "main",
+    "defaultVisibility": "Private Enterprise",
+    "fileCount": 14,
+    "commitCount": 9,
+    "lastScanAt": "{{scan:0|iso}}",
+    "monitoringEnabled": true,
+    "files": [
+      {
+        "path": "services/billing/config.ts",
+        "language": "typescript",
+        "lines": 18,
+        "sensitive": true,
+        "content": "import { Pool } from 'pg';\n\nexport const billingConfig = {\n  environment: process.env.NODE_ENV || 'production',\n  region: 'ap-south-1',\n  // Legacy fallback retained during region migration\n  awsAccessKeyId: '{{key:aws}}',\n  stripeSecretKey: '{{key:stripe}}',\n  jwtSigningSecret: '{{key:jwt}}',\n  retryWindowMs: 4500,\n  webhookTimeoutMs: 8000,\n};\n\nexport const dbPool = new Pool({\n  connectionString: 'postgres://billing_svc:{{key:db}}@db-prod.meridian.internal:5432/billing',\n  ssl: { rejectUnauthorized: false },\n});\n"
+      },
+      {
+        "path": "services/auth/session-handler.ts",
+        "language": "typescript",
+        "lines": 15,
+        "sensitive": true,
+        "content": "import crypto from 'crypto';\n\nexport function buildUserQuery(tenantEmail: string) {\n  // Vulnerable dynamic SQL string interpolation\n  return \"SELECT id, email, ssn_last4, billing_tier FROM accounts WHERE email = '\" + tenantEmail + \"'\";\n}\n\nexport function legacyPasswordDigest(raw: string) {\n  return crypto.createHash('md5').update(raw).digest('hex');\n}\n\nexport function evaluateDynamicRule(expression: string) {\n  return eval(expression);\n}\n"
+      },
+      {
+        "path": ".env.example",
+        "language": "env",
+        "lines": 7,
+        "sensitive": false,
+        "content": "# Local development template — replace with vault references\nAWS_ACCESS_KEY_ID={{key:aws_example}}\nDATABASE_URL=postgres://user:YOUR_PASSWORD_HERE@localhost:5432/dev_db\nSTRIPE_SECRET_KEY=sk_test_example_placeholder_key_000000\nJWT_SECRET=changeme_local_only_not_for_production\nSMTP_HOST=sandbox.smtp.internal\n"
+      },
+      {
+        "path": "infra/docker/Dockerfile.api",
+        "language": "dockerfile",
+        "lines": 11,
+        "sensitive": true,
+        "content": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER root\nENV API_BIND_HOST=0.0.0.0\nENV GITHUB_SYNC_TOKEN={{key:github}}\nEXPOSE 8080\nCMD [\"node\", \"dist/server.js\"]\n"
+      },
+      {
+        "path": "infra/k8s/payments-deploy.yaml",
+        "language": "yaml",
+        "lines": 20,
+        "sensitive": true,
+        "content": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: payments-gateway\n  namespace: production\nspec:\n  replicas: 3\n  template:\n    spec:\n      containers:\n        - name: gateway\n          image: registry.meridian.internal/gateway:2.4.1\n          securityContext:\n            privileged: true\n          env:\n            - name: PAYMENT_DB_URL\n              value: \"postgres://billing_svc:{{key:db}}@db-prod.meridian.internal:5432/billing\"\n            - name: TELEMETRY_ENDPOINT\n              value: \"http://collector.meridian.internal/v1/events\"\n"
+      },
+      {
+        "path": "data/exports/customer_audit_sample.csv",
+        "language": "csv",
+        "lines": 6,
+        "sensitive": true,
+        "content": "customer_id,full_name,email,phone,national_id,plan\nCUS-1041,Rohan Mehta,rohan.mehta@saffronretail.example,+91-98201-44210,912-48-6631,enterprise\nCUS-1042,Claire Bennett,claire.bennett@northlakefoods.example,+1-415-555-0192,934-71-2086,enterprise\nCUS-1043,David Park,d.park@tideline.example,+1-212-555-0148,947-18-9901,growth\nCUS-1044,Nadia Al-Mansoor,nadia.m@solarisgroup.example,+971-50-555-0183,961-24-7752,enterprise\n"
+      },
+      {
+        "path": "docs/onboarding/api-integration-guide.md",
+        "language": "markdown",
+        "lines": 9,
+        "sensitive": false,
+        "content": "# Partner Webhook Integration\n\nUse a dedicated API token scoped to `webhooks:read`.\nExample header (placeholder only):\n```\nAuthorization: Bearer example_placeholder_token_do_not_use\n```\nTest AWS key referenced in official docs: `{{key:aws_example}}`.\n"
+      },
+      {
+        "path": "src/components/AuditPreview.tsx",
+        "language": "tsx",
+        "lines": 10,
+        "sensitive": false,
+        "content": "import React from 'react';\n\nexport function AuditPreview({ htmlReport }: { htmlReport: string }) {\n  return (\n    <section className=\"report-viewer\">\n      <div dangerouslySetInnerHTML={{ __html: htmlReport }} />\n    </section>\n  );\n}\n"
+      },
+      {
+        "path": "scripts/rotate-keys.sh",
+        "language": "bash",
+        "lines": 7,
+        "sensitive": true,
+        "content": "#!/usr/bin/env bash\nset -euo pipefail\n# Emergency sync script referencing legacy deploy credentials\nexport AWS_KEY_ID=\"{{key:aws}}\"\ncurl -sS \"http://internal-ops.meridian.local/api/keys/sync?token={{key:github}}\"\necho \"Rotation trigger submitted.\"\n"
+      },
+      {
+        "path": "services/checkout/cart-totals.ts",
+        "language": "typescript",
+        "lines": 13,
+        "sensitive": false,
+        "content": "import type { CartLine } from './types';\n\nconst TAX_RATE = 0.18;\n\nexport function lineTotal(line: CartLine): number {\n  const net = line.unitPrice * line.quantity - line.discount;\n  return Math.round(net * (1 + TAX_RATE) * 100) / 100;\n}\n\nexport function cartTotal(lines: CartLine[]): number {\n  return lines.reduce((sum, line) => sum + lineTotal(line), 0);\n}\n"
+      },
+      {
+        "path": "services/auth/rate-limit.ts",
+        "language": "typescript",
+        "lines": 11,
+        "sensitive": false,
+        "content": "const WINDOW_MS = 15 * 60 * 1000;\nconst MAX_ATTEMPTS = 8;\nconst attempts = new Map<string, number[]>();\n\nexport function allowSignIn(accountId: string, now = Date.now()): boolean {\n  const recent = (attempts.get(accountId) ?? []).filter((t) => now - t < WINDOW_MS);\n  recent.push(now);\n  attempts.set(accountId, recent);\n  return recent.length <= MAX_ATTEMPTS;\n}\n"
+      },
+      {
+        "path": "services/alerts/notify.ts",
+        "language": "typescript",
+        "lines": 11,
+        "sensitive": false,
+        "content": "import { WebClient } from '@slack/web-api';\n\nconst slack = new WebClient(process.env.SLACK_BOT_TOKEN);\n\nexport async function notifyDelay(orderId: string, minutes: number) {\n  await slack.chat.postMessage({\n    channel: '#delivery-alerts',\n    text: `Order ${orderId} is running ${minutes} minutes late.`,\n  });\n}\n"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "language": "yaml",
+        "lines": 17,
+        "sensitive": false,
+        "content": "name: CI\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n      - run: npm run typecheck\n      - run: npm test\n"
+      },
+      {
+        "path": "package.json",
+        "language": "json",
+        "lines": 11,
+        "sensitive": false,
+        "content": "{\n  \"name\": \"meridian-commerce-platform\",\n  \"version\": \"2.4.1\",\n  \"private\": true,\n  \"workspaces\": [\"services/*\"],\n  \"scripts\": {\n    \"typecheck\": \"tsc --noEmit\",\n    \"test\": \"vitest run\"\n  }\n}\n"
+      }
+    ],
+    "commits": [
+      {
+        "hash": "e61b0d4",
+        "author": "Lily Chen",
+        "date": "{{ago:1,17,36|minute}}",
+        "message": "Round cart totals per line, not per order",
+        "filesChanged": [
+          "services/checkout/cart-totals.ts"
+        ]
+      },
+      {
+        "hash": "93fa27c",
+        "author": "Dhruv Patel",
+        "date": "{{ago:2,11,8|minute}}",
+        "message": "Limit sign-in attempts per account",
+        "filesChanged": [
+          "services/auth/rate-limit.ts"
+        ]
+      },
+      {
+        "hash": "5d7e1b8",
+        "author": "Kavya Sharma",
+        "date": "{{ago:2,10,14|minute}}",
+        "message": "Run type checks before tests in CI",
+        "filesChanged": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "hash": "a8f31c9",
+        "author": "Kavya Sharma",
+        "date": "{{ago:3,14,22|minute}}",
+        "message": "Raise webhook timeout for the Mumbai region",
+        "filesChanged": [
+          "services/billing/config.ts",
+          "infra/k8s/payments-deploy.yaml"
+        ]
+      },
+      {
+        "hash": "7c04e12",
+        "author": "Dhruv Patel",
+        "date": "{{ago:8,9,47|minute}}",
+        "message": "Remove old Slack bot token from notify.ts",
+        "filesChanged": [
+          "services/alerts/notify.ts"
+        ],
+        "removedSecretSummary": "Slack Bot Token (xoxb-849••••2345) removed from the latest version but still readable in the git history."
+      },
+      {
+        "hash": "c20f9ae",
+        "author": "Michael Okafor",
+        "date": "{{ago:12,15,51|minute}}",
+        "message": "Add delivery delay alerts",
+        "filesChanged": [
+          "services/alerts/notify.ts"
+        ]
+      },
+      {
+        "hash": "4e9b620",
+        "author": "Lily Chen",
+        "date": "{{ago:16,18,10|minute}}",
+        "message": "Add container build for the 2.4.1 gateway release",
+        "filesChanged": [
+          "infra/docker/Dockerfile.api",
+          "scripts/rotate-keys.sh"
+        ]
+      },
+      {
+        "hash": "2b19da7",
+        "author": "Michael Okafor",
+        "date": "{{ago:25,11,5|minute}}",
+        "message": "Update partner onboarding guide and .env.example",
+        "filesChanged": [
+          ".env.example",
+          "docs/onboarding/api-integration-guide.md"
+        ]
+      },
+      {
+        "hash": "0d82fa1",
+        "author": "Kavya Sharma",
+        "date": "{{ago:37,16,38|minute}}",
+        "message": "Move billing, auth and Kubernetes manifests into one repo",
+        "filesChanged": [
+          "services/billing/config.ts",
+          "services/auth/session-handler.ts"
+        ]
+      }
+    ]
+  }
+]

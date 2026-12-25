@@ -1,0 +1,135 @@
+{
+  "name": "NETRA: daily security brief",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily security brief\nEvery weekday at 9:00, runs the **daily-brief** operator and posts the report to Slack.\n\nNeeds: a Basic Auth credential with NETRA_PASSWORD.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "decc23ab-bae2-5c9e-980e-e0a63579fb7e",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "eab823cb-c6ff-577b-84db-98ad1b840fb3",
+      "name": "Weekdays at 9",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NETRA_URL }}/api/operators/daily-brief/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "5a778f83-5c5b-57a6-b00f-a23fbd2ff6da",
+      "name": "Run daily brief",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": false,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const safe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst r = $input.first().json;\nconst open = Object.entries(r.openIssues).filter(([, n]) => n).map(([level, n]) => `${n} ${level}`).join(', ') || 'none';\nconst lines = [`*${safe(r.name)}: ${r.status}*`, safe(r.summary), `Open issues: ${open}`, ...r.nextSteps.map((s) => `• ${safe(s)}`)];\nreturn [{ json: { text: lines.join('\\n') } }];"
+      },
+      "id": "9351121d-5107-55d8-83fc-63469a81837f",
+      "name": "Write message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "f48cd3a1-e574-5424-99a5-f42d2d92b8d9",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Weekdays at 9": {
+      "main": [
+        [
+          {
+            "node": "Run daily brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run daily brief": {
+      "main": [
+        [
+          {
+            "node": "Write message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

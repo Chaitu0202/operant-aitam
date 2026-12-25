@@ -1,0 +1,153 @@
+{
+  "steps": [
+    {
+      "employeeId": "EMP-01",
+      "action": "Mapped the repository",
+      "status": "completed",
+      "durationLabel": "41s",
+      "outputSummary": "Looked through {files} files in {repo}."
+    },
+    {
+      "employeeId": "EMP-02",
+      "action": "Searched for exposed keys",
+      "status": "completed",
+      "durationLabel": "1m 12s",
+      "outputSummary": "Found {keys} possible keys and hid their values."
+    },
+    {
+      "employeeId": "EMP-04",
+      "action": "Ruled out example keys",
+      "status": "completed",
+      "durationLabel": "23s",
+      "outputSummary": "{examples} were examples from the docs and .env.example."
+    },
+    {
+      "employeeId": "EMP-06",
+      "action": "Checked the git history",
+      "status": "completed",
+      "durationLabel": "34s",
+      "outputSummary": "A deleted Slack token can still be read in commit 7c04e12."
+    },
+    {
+      "employeeId": "EMP-05",
+      "action": "Reviewed the code",
+      "status": "completed",
+      "durationLabel": "52s",
+      "outputSummary": "The session handler has unsafe SQL, MD5 password hashing and an eval() call."
+    },
+    {
+      "employeeId": "EMP-07",
+      "action": "Looked for reused credentials",
+      "status": "completed",
+      "durationLabel": "18s",
+      "outputSummary": "The billing AWS key and database password are each used in two places."
+    },
+    {
+      "employeeId": "EMP-08",
+      "action": "Ranked the issues",
+      "status": "completed",
+      "durationLabel": "15s",
+      "outputSummary": "{critical} critical, {high} high and {medium} medium."
+    },
+    {
+      "employeeId": "EMP-09",
+      "action": "Checked what is affected",
+      "status": "completed",
+      "durationLabel": "27s",
+      "outputSummary": "Billing, the payments gateway and the customer export."
+    },
+    {
+      "employeeId": "EMP-03",
+      "action": "Checked for personal data",
+      "status": "completed",
+      "durationLabel": "19s",
+      "outputSummary": "A customer export with ID numbers is stored in data/exports."
+    },
+    {
+      "employeeId": "EMP-10",
+      "action": "Drafted the fixes",
+      "status": "awaiting_approval",
+      "durationLabel": "1m 06s",
+      "outputSummary": "{fixes} fixes are ready for you to review."
+    },
+    {
+      "employeeId": "EMP-11",
+      "action": "Set up monitoring",
+      "status": "completed",
+      "durationLabel": "8s",
+      "outputSummary": "New commits to main are now checked automatically."
+    },
+    {
+      "employeeId": "EMP-12",
+      "action": "Wrote the summary",
+      "status": "completed",
+      "durationLabel": "21s",
+      "outputSummary": "Shared the results and what to do first."
+    }
+  ],
+  "messages": [
+    {
+      "fromEmployeeId": "EMP-01",
+      "toEmployeeId": "EMP-02",
+      "second": 41,
+      "subject": "Start with these files",
+      "message": "The billing config, the API Dockerfile, the payments deployment and the key rotation script look the riskiest.",
+      "handoffType": "assignment",
+      "status": "completed"
+    },
+    {
+      "fromEmployeeId": "EMP-02",
+      "toEmployeeId": "EMP-04",
+      "second": 113,
+      "subject": "Keys found in five files",
+      "message": "I have hidden the values. Can you check which ones are real? Some look like documentation examples.",
+      "handoffType": "finding",
+      "status": "completed"
+    },
+    {
+      "fromEmployeeId": "EMP-04",
+      "toEmployeeId": "EMP-07",
+      "second": 136,
+      "subject": "Real keys confirmed",
+      "message": "{examples} are examples and can be ignored. The other {real} issues are real.",
+      "handoffType": "verification",
+      "status": "completed"
+    },
+    {
+      "fromEmployeeId": "EMP-06",
+      "toEmployeeId": "EMP-08",
+      "second": 147,
+      "subject": "One more in the history",
+      "message": "Commit 7c04e12 deleted a Slack token, but anyone with a copy of the repository can still read it.",
+      "handoffType": "finding",
+      "status": "completed"
+    },
+    {
+      "fromEmployeeId": "EMP-07",
+      "toEmployeeId": "EMP-08",
+      "second": 154,
+      "subject": "Same key in two places",
+      "message": "The AWS key in the billing config is also in rotate-keys.sh. The billing database password is in the payments deployment too.",
+      "handoffType": "correlation",
+      "status": "completed"
+    },
+    {
+      "fromEmployeeId": "EMP-08",
+      "toEmployeeId": "EMP-10",
+      "second": 169,
+      "subject": "Please fix these first",
+      "message": "{critical} are critical. Start with the billing credentials, since the payments gateway uses them too.",
+      "handoffType": "escalation",
+      "status": "completed"
+    },
+    {
+      "fromEmployeeId": "EMP-10",
+      "toEmployeeId": "EMP-12",
+      "second": 194,
+      "subject": "Fixes are ready",
+      "message": "{fixes} fixes are waiting for approval. Nothing has been changed yet.",
+      "handoffType": "patch_ready",
+      "status": "active"
+    }
+  ]
+}

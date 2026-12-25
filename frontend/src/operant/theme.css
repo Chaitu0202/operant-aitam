@@ -1,0 +1,306 @@
+/* Operant design tokens and shared rules. Imported last, so it settles colour, shape and alignment everywhere. */
+:root{
+  /* Sage and pine. Brass is kept for things that need attention. */
+  --o-paper:#f6f8f4;--o-surface:#ffffff;--o-sunken:#edf1ea;--o-ground:#dfe9da;
+  --o-line:#dce3d9;--o-line-strong:#7e8b81;
+  --o-ink:#13201a;--o-ink-2:#415048;--o-ink-3:#5a685f;
+  --o-brand:#0b4a34;--o-brand-hover:#14654a;--o-brand-ink:#0b4a34;--o-brand-soft:#e4eee2;
+  --o-warn:#7f5312;--o-warn-soft:#f7eccf;--o-danger:#9b3024;
+  --o-r-sm:8px;--o-r:10px;--o-r-lg:16px;
+  --o-shadow:none;
+  --o-float:0 1px 2px #13201a14,0 12px 32px #13201a1c;
+  /* One page edge for every full-width screen */
+  --o-edge:max(clamp(20px,5vw,72px),calc((100vw - 1320px)/2));
+  --blue:var(--o-brand);--text:var(--o-ink);--hint:var(--o-ink-3);--rule:var(--o-line);
+  --pine:var(--o-brand);--oat:var(--o-paper);
+}
+html,body,#root{background:var(--o-paper)}
+.workspace{
+  --blue:var(--o-brand);--text:var(--o-ink);--hint:var(--o-ink-3);--rule:var(--o-line);
+  --glass:color-mix(in srgb,var(--o-surface) 96%,transparent);
+  --ink:var(--o-ink);--ink-2:var(--o-ink-2);--muted:var(--o-ink-3);--surface:var(--o-surface);--line:var(--o-line);
+  background:var(--o-paper);color:var(--o-ink);min-height:100dvh;
+}
+.workspace.nocturne{
+  color-scheme:dark;
+  --o-paper:#0f1512;--o-surface:#171f1a;--o-sunken:#1e2822;--o-ground:#1b2820;
+  --o-line:#2b3730;--o-line-strong:#76897d;
+  --o-ink:#eff3ef;--o-ink-2:#bdc8c0;--o-ink-3:#9daba2;
+  --o-brand:#287052;--o-brand-hover:#328663;--o-brand-ink:#93d3b3;--o-brand-soft:#21352b;
+  --o-warn:#e3b566;--o-warn-soft:#33291a;--o-danger:#f09a8d;
+  --o-float:0 10px 32px #0007;
+}
+
+/* Focus: one visible ring */
+:is(.workspace,.op-landing,.accountPage,.intake,.gate) :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--o-brand-ink);outline-offset:2px}
+.bar input:focus-visible,.send input:focus-visible{outline:none}
+.bar:focus-within,.send:focus-within{border-color:var(--o-brand-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--o-brand-ink) 22%,transparent)}
+
+/* Buttons share one shape and one hover */
+:is(.primary,.secondary,.solid,.accountSubmit,.nextRow button,.strGrid .strGo,.strGrid button,.toolbar button,.crewDock .meetToggle,.walkCard .solid){border-radius:var(--o-r)}
+:is(.primary,button.solid,.accountSubmit,.strGrid .strGo,.toolbar .newGoal,.crewDock .meetToggle){background:var(--o-brand);color:#fff;border-color:transparent;box-shadow:none}
+:is(.primary,button.solid,.accountSubmit,.strGrid .strGo,.strActions button:last-child,.toolbar .newGoal,.crewDock .meetToggle,.nextRow .solid):hover:not(:disabled){background:var(--o-brand-hover);color:#fff}
+.toolbar .talk{background:transparent;color:var(--o-ink);border:1px solid var(--o-line-strong)}
+.toolbar .talk:hover{background:var(--o-brand-soft)}
+.primary,.secondary{font-size:14px;min-height:42px;padding-block:9px}
+.link{color:var(--o-brand-ink);font-size:14px;font-weight:550;min-height:32px}
+.link:hover{color:var(--o-brand-ink);text-decoration:underline;text-underline-offset:4px}
+
+/* Fields need a visible edge */
+:is(form input,form select,.staff textarea,.outputs select,.tools label,.tools select,.accountPage input,.accountPage select,.intake input,.intake textarea){border:1px solid var(--o-line-strong);border-radius:var(--o-r);background:var(--o-surface);color:var(--o-ink)}
+.tools label input,.send input{border:0;background:none}
+.send{border-color:var(--o-line-strong);border-radius:var(--o-r)}
+.options button,.stepper button,.secondary{border-radius:var(--o-r);border-color:var(--o-line-strong);color:var(--o-ink)}
+::placeholder{color:var(--o-ink-3);opacity:1}
+
+/* Department tones: one muted family */
+.tone0{color:#0b4a34;background:#dfeedf}.tone1{color:#744d10;background:#f7eccf}.tone2{color:#1c5a5c;background:#dceced}
+.tone3{color:#66406c;background:#efe5f0}.tone4{color:#33526b;background:#e1eaf1}.tone5{color:#8a402f;background:#f6e4dd}
+.nocturne .tone0{color:#93d3b3;background:#21352b}.nocturne .tone1{color:#e3b566;background:#33291a}.nocturne .tone2{color:#8ecfcb;background:#1b3332}
+.nocturne .tone3{color:#d3add8;background:#32263a}.nocturne .tone4{color:#a9c6dd;background:#212e39}.nocturne .tone5{color:#eba794;background:#38241e}
+
+/* Sign up, log in and the interview share a form side and a picture side */
+:is(.accountTop,.accountGrid,.interview,.strWrap){width:calc(100% - 2*var(--o-edge));max-width:none}
+.accountPage,.intake{--green:var(--o-brand);--head:84px;color:var(--o-ink);background:var(--o-paper);font-size:16px}
+.accountPage.login{background:var(--o-paper)}
+.accountTop{gap:16px;border:0;font-size:15px;height:var(--head)}
+.accountTop .brand{font-size:25px;letter-spacing:-.045em;gap:6px}
+.accountTop button:last-child{min-height:42px;text-decoration:underline;text-underline-offset:4px}
+.accountGrid,.interview{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,7vw,112px);align-items:center;min-height:calc(100svh - var(--head));padding:0 0 32px}
+.accountPage h1,.intake h1{font-family:inherit;font-size:clamp(34px,3.6vw,50px);line-height:1.06;letter-spacing:-.05em;font-weight:560;margin:0;text-wrap:balance}
+.accountPage .lead{margin:12px 0 32px;font-size:17px;line-height:1.5;color:var(--o-ink-2)}
+.accountPage :is(input,select){height:52px;background:var(--o-surface)}
+.accountSubmit{min-height:52px;padding:0 20px;font-size:16px;margin-top:28px}
+.passHead button{min-height:32px}
+.accountVisual,.briefPanel{position:relative;display:grid;place-items:center;align-content:center;width:100%;height:100%;min-height:min(640px,calc(100svh - 116px));padding:28px;border-radius:24px;background:var(--o-ground);overflow:hidden}
+.accountArt,.login .accountArt{width:100%;max-width:min(720px,92svh);mask-image:none;filter:brightness(1.05);mix-blend-mode:multiply}
+.accountSteps{font-size:15px;font-weight:530;margin-top:8px}
+.accountSteps{white-space:nowrap}.accountSteps span{flex:none}
+.accountSteps i{flex:0 1 5em;background:var(--o-line-strong)}
+.interview{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+.interview .phase{font-size:14px;font-weight:530}
+.intake progress{margin:12px 0 36px}
+.intake form p{font-size:17px;margin:12px 0 22px}
+.interview fieldset{margin-top:0}
+.interview h1+fieldset>label{margin-top:28px}
+.interview fieldset fieldset{margin-top:26px}
+.interview fieldset fieldset legend{padding:0}
+.intake :is(input,textarea),.options button{border-radius:var(--o-r);padding:15px 16px}
+.options button{min-height:58px;font-weight:530}
+.nextRow button{min-height:52px;font-size:16px}
+.briefPanel .accountArt{max-width:min(600px,70svh)}
+.briefPanel:has(.briefCard) .accountArt{max-width:min(440px,46svh)}
+.briefCard{width:min(440px,100%);padding:20px 24px 10px;border-radius:14px;background:var(--o-surface);box-shadow:var(--o-float)}
+.briefCard h2{font-size:19px;font-weight:600;overflow-wrap:anywhere;margin-bottom:10px}
+.briefCard dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--o-line);font-size:15px}
+.briefCard dt{color:var(--o-ink-3)}
+.briefCard dd{margin:0;font-weight:530;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.briefCard [aria-current] :is(dt,dd){color:var(--o-brand-ink)}
+
+/* Plan review */
+.strWrap{padding-top:12px}
+.strSteps strong{background:none;padding:0}
+.strategy h1{margin-bottom:12px}
+.strWrap h1+p{font-size:18px}
+.strGrid{grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:32px}
+.strGrid section,.strGrid aside{border-color:var(--o-line);border-radius:var(--o-r-lg);box-shadow:none}
+.strGrid aside{background:var(--o-ground);border-color:transparent}
+.strGrid aside dl{border-color:#13201a24}
+.strGrid header strong{font:600 22px Geist,sans-serif}
+.strGrid article{grid-template-columns:44px 1fr 36px;padding:24px 0}
+.strGrid article>button{width:36px;height:36px;background:none}
+.strGrid article:nth-child(n) .strIcon{color:var(--o-brand-ink);background:var(--o-brand-soft)}
+.strMeta{text-transform:none;letter-spacing:0;font-size:14px;font-weight:560}.strMeta span{font-size:14px}
+.strGrid article p{font-size:16px}
+.strBrief{text-decoration:underline;text-underline-offset:4px}
+
+/* Sidebar: pine, so the office and pages sit clearly in front of it */
+.workspace .rail{
+  --o-surface:#0b3a2a;--o-sunken:#164a38;--o-line:#ffffff1f;--o-ink:#fff;--o-ink-2:#d3e2d9;--o-ink-3:#a9c2b5;
+  --o-brand-soft:#1c5441;--o-brand-ink:#fff;--o-float:0 10px 32px #0006;
+  background:#0b3a2a;color:#fff;border-right:0;
+}
+.workspace.nocturne .rail{background:#0b241b}
+.rail .brand{color:#fff}
+.rail .ivoryMark{filter:brightness(1.9) saturate(.8)}
+.rail nav button{position:relative;border-radius:var(--o-r);color:var(--o-ink-2);gap:12px}
+.rail h4{font-size:13px;font-weight:500;color:var(--o-ink-3)}
+.rail nav button:is([aria-current],[aria-pressed=true]){font-weight:560;color:#fff}
+.rail nav b{display:grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:7px;background:#e9c877;color:#2c1f05;font-size:12px;font-weight:620}
+.account{border-color:var(--o-line)}
+.account .avatar{background:#e4eee2;color:#0b4a34}
+
+/* Workspace pages */
+.toolbar{background:var(--o-surface);border-bottom:1px solid var(--o-line)}
+.toolbar,.lockup{height:64px}.workspace{--top:64px}
+.toolbar{padding-inline:16px 24px}
+.toolbar .icon{border-radius:var(--o-r)}
+.cameraBar button[aria-pressed=true]{font-weight:560}
+.workspace .wrap{width:calc(100% - 72px);max-width:1200px}
+.title{margin:40px 0 26px}
+.workspace h1{font-size:38px;letter-spacing:-.05em;font-weight:580}
+.title .muted{font-size:16px;color:var(--o-ink-2);margin-top:6px}
+.goal,.approvals,.directory{border-radius:var(--o-r-lg);border-color:var(--o-line);box-shadow:none}
+.approvals,.directory{padding:4px 24px}
+.approvals>.between{padding-top:18px}
+.request:last-child{padding-bottom:16px}
+.request:hover{color:var(--o-brand-ink)}
+.decision{color:var(--o-ink-2)}
+.issueRow{padding:20px 0;gap:16px;color:var(--o-ink);font-size:15px}.directory>.issueRow:last-child{border-bottom:0}
+.issueRow strong{font-weight:580}
+.issueRow small{margin-top:3px;font-size:13px}
+.person .symbol{border-radius:12px}
+.person{align-items:center;grid-template-columns:40px minmax(130px,.8fr) minmax(110px,.6fr) minmax(0,1.6fr) 18px;color:var(--o-ink);font-size:15px}
+.person:hover{color:var(--o-brand-ink)}
+.person .work i{display:none}
+.person .work{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.count{background:var(--o-warn-soft);color:var(--o-warn)}
+
+/* Team */
+.teamGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-bottom:40px}
+.teamCard{padding:20px 22px 8px;background:var(--o-surface);border:1px solid var(--o-line);border-radius:var(--o-r-lg);min-width:0}
+.teamCard header{display:flex;align-items:center;gap:12px;padding-bottom:16px}
+.teamCard h2{margin-right:auto;font-size:19px;font-weight:600}
+.member{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:11px 0;text-align:left;border-top:1px solid var(--o-line)}
+.member>span{flex:1;min-width:0}
+.member strong{display:block;font-size:15px;font-weight:560}
+.member small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member>svg,.report>svg{color:var(--o-ink-3);transition:transform .16s}
+:is(.member,.report):hover strong{color:var(--o-brand-ink)}:is(.member,.report):hover>svg{transform:translateX(3px)}
+.state{flex:none;white-space:nowrap;padding:3px 8px;border-radius:7px;background:var(--o-sunken);color:var(--o-ink-2);font-size:12px;font-weight:560}
+.state.ready{background:var(--o-warn-soft);color:var(--o-warn)}
+
+/* Reports */
+.report{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(130px,.8fr) minmax(0,1.9fr) 18px;align-items:center;gap:20px;width:100%;padding:18px 0;text-align:left;border-top:1px solid var(--o-line);font-size:15px;color:var(--o-ink-2)}
+.report:first-child{border-top:0}
+.report strong{font-weight:560;color:var(--o-ink)}.report small{display:block}
+.report>b{font-size:28px;line-height:1.15;font-weight:560;letter-spacing:-.045em;color:var(--o-brand-ink)}
+.report>b small{letter-spacing:-.01em;margin-top:3px}
+
+/* Objectives */
+.goals{grid-template-columns:1fr;gap:16px;margin-top:0}
+.goal{padding:28px 30px 24px}
+.goal .between{align-items:flex-start;gap:24px}
+.goal h2{font-size:24px;font-weight:580;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.goal .muted{margin-top:5px;font-size:15px}
+.goalFigure{font-size:clamp(44px,6vw,72px);line-height:.95;font-weight:540;letter-spacing:-.06em;color:var(--o-brand-ink)}
+.goal .track{height:14px;margin-top:22px;border-radius:7px;mask:none;overflow:hidden;background:var(--o-sunken)}
+.goal .track div{border-radius:7px;transition:width .3s}
+.goalFoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:15px;color:var(--o-ink-2)}
+.goalFoot .stepper{margin:0}.stepper button{min-height:40px}
+.addGoal{display:flex;align-items:center;justify-content:center;gap:9px;min-height:76px;border:1px dashed var(--o-line-strong);border-radius:var(--o-r-lg);font-size:15px;font-weight:550;color:var(--o-brand-ink)}
+.addGoal:hover{background:var(--o-brand-soft)}
+
+/* Plan */
+.launchPlan{max-width:none;padding:0 0 40px}
+.planHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding:28px 30px;border-radius:var(--o-r-lg);background:var(--o-ground)}
+.launchPlan h2{font:580 32px/1.1 Geist,sans-serif;letter-spacing:-.045em;color:var(--o-ink);margin:0}
+.planHead dl{margin:0;display:grid;gap:9px;font-size:15px}
+.planHead dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;overflow-wrap:anywhere}
+.planHead dt{color:var(--o-ink-2)}.planHead dd{margin:0;font-weight:540}
+.launchPlan progress{margin:10px 0 20px}
+.launchPlan article{border-color:var(--o-line);border-radius:var(--o-r-lg);padding:22px 24px;font-size:15px}
+.launchPlan article button:first-child{border-color:var(--o-line-strong);position:relative}
+.launchPlan article button:first-child:after{content:'';position:absolute;inset:-8px}
+
+/* Office overlays */
+.brief,.floor .cameraBar,.floor .zoom,.floorNote,.crewDock,.walkCard,.workspace .bar,.suggestions{border:1px solid var(--o-line);box-shadow:var(--o-float);color:var(--o-ink)}
+.brief,.crewDock,.walkCard,.workspace .bar,.suggestions{border-radius:var(--o-r-lg)}
+.crewDock{background:var(--o-surface)}
+.floor .cameraBar,.floor .zoom,.floorNote{border-radius:14px}
+.floor .cameraBar :is(label,button){border-radius:var(--o-r)}
+.bar button,.send button{border-radius:var(--o-r-sm)}
+.bar kbd{color:var(--o-ink-2)}
+.workspace:not(.immersive) .command:before{background:var(--o-paper);border-top-color:var(--o-line);width:calc(100vw - var(--rail))}
+.brief p{opacity:1;color:var(--o-ink-2)}
+.kickoff{padding-top:4px}
+.crewMate span{font-size:13px}.crewMate small{font-size:12px;opacity:1;color:var(--o-ink-2)}
+.nocturne .crewMate[data-busy=true]{background:var(--o-brand-soft)}
+.walkCard small{letter-spacing:0;font-weight:530;color:var(--o-ink-2)}
+
+/* Dialogs: short decisions are centred, an employee opens as a full-height panel */
+.workspace dialog{background:var(--o-surface);color:var(--o-ink);border-radius:20px;border:1px solid var(--o-line)}
+.workspace dialog::backdrop{background:#0b1f1766;backdrop-filter:none}
+.close{width:38px;height:38px;border-radius:var(--o-r);right:16px;top:16px}
+.workspace dialog:has(.staff){width:min(600px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border:0;border-radius:20px 0 0 20px;animation:panelIn .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes panelIn{from{transform:translateX(48px);opacity:0}}
+.staffHead{font-size:15px}.staffHead h2{font-size:26px}
+.staff .tabstrip{gap:4px}.staff .tabstrip button{min-height:40px;font-size:15px}
+.staff{font-size:15px}.staff h4{font-size:15px;margin-top:24px}
+.reading{padding:22px;border-radius:14px;font-size:15px}
+.reading b{margin-right:4px;font-size:44px;line-height:1.1;font-weight:560;letter-spacing:-.05em}
+.reading span,.staff small{font-size:13px}
+.outputs pre{padding:24px;border-radius:14px;font:15px/1.65 Geist,sans-serif;color:var(--o-ink)}
+.log{max-height:calc(100dvh - 400px);min-height:120px}
+
+.outputs progress[value]{appearance:none;height:5px;border:0;border-radius:5px;background:var(--o-sunken)}
+.outputs progress[value]::-webkit-progress-bar{background:var(--o-sunken);border-radius:5px}
+.outputs progress[value]::-webkit-progress-value{background:var(--o-brand);border-radius:5px}
+.outputs progress[value]::-moz-progress-bar{background:var(--o-brand);border-radius:5px}
+
+/* On wide screens the panel opens beside the office, so you can watch the people while you read */
+@media(min-width:1200px){
+  .besidePanel{--panel:520px}
+  .besidePanel .floor{margin-right:var(--panel)}
+  .besidePanel .office.expanded{right:var(--panel)}
+  .besidePanel.immersive .command{left:calc(50% + var(--rail)/2 - var(--panel)/2);width:min(680px,calc(100vw - var(--rail) - var(--panel) - 120px))}
+  .besidePanel .crewDock{max-width:calc(100% - 32px)}
+  .workspace dialog.beside:has(.staff){position:fixed;inset:var(--top) 0 0 auto;width:var(--panel);height:auto;max-height:none;margin:0;z-index:55;overflow:auto;border-left:1px solid var(--o-line);border-radius:0;box-shadow:none}
+  .workspace.focusMode dialog.beside:has(.staff){top:0}
+}
+
+/* Tasks: the box completes, the text opens */
+.job{gap:4px;padding:6px 0}
+.jobCheck{display:grid;place-items:center;width:40px;height:40px;flex:none;margin-left:-10px}
+.job .jobCheck span{display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--o-line-strong);border-radius:6px}
+.job .jobCheck[aria-pressed=true] span{background:var(--o-brand);border-color:var(--o-brand);color:#fff}
+.jobCheck svg{width:14px;height:14px;stroke-width:3}
+.jobOpen{flex:1;min-width:0;text-align:left;padding:6px 0;overflow-wrap:anywhere}
+.jobOpen:hover{color:var(--o-brand-ink)}
+.taskCheck{display:grid;place-items:center;width:40px;height:40px;margin-left:-10px;border-radius:var(--o-r);color:var(--o-brand-ink)}
+.taskCheck:hover:not(:disabled){background:var(--o-brand-soft)}
+.taskCheck svg{width:20px;height:20px}
+
+/* Account menu */
+.accountBox{position:relative;margin-top:auto}
+.accountBox .account{width:100%;margin:0}
+.accountBox .account:hover{background:var(--o-sunken)}
+.account>svg{margin-left:auto;color:var(--o-ink-3)}
+.accountMenu{position:absolute;left:10px;bottom:calc(100% + 8px);width:220px;padding:14px;background:var(--o-sunken);color:var(--o-ink);border:1px solid var(--o-line);border-radius:14px;box-shadow:var(--o-float);z-index:5}
+.accountMenu small{color:var(--o-ink-2)}
+.accountMenu strong{display:block;font-weight:580;overflow-wrap:anywhere}
+.accountMenu button{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:9px 10px;border-radius:var(--o-r-sm);background:#ffffff1a;font-weight:540}
+.accountMenu button:hover{background:#ffffff2e}
+
+/* Approvals queue */
+.queueNote{margin:0 0 14px;color:var(--o-ink-2);font-size:15px}
+.queueNote[role=alert]{color:var(--o-danger)}
+.excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:70ch}
+.queueEmpty{align-items:flex-start;color:var(--o-ink-2);font-size:15px}
+.queueEmpty strong{color:var(--o-ink);font-weight:580;font-size:17px}
+.workspace main:focus{outline:none}
+
+@media(min-width:801px){
+  .narrow .account>svg{display:none}.narrow .account{justify-content:center;padding-inline:0}
+  .narrow .rail nav button[title=Approvals] b{display:grid;position:absolute;top:1px;right:3px;min-width:18px;height:18px;padding:0 4px;font-size:11px}
+}
+@media(min-width:601px){.person small{display:none}}
+@media(max-width:1000px){.accountGrid,.interview{gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:950px){.strGrid{grid-template-columns:1fr}}
+@media(max-width:850px){.person{grid-template-columns:40px 1fr 1fr 18px}.report{grid-template-columns:1fr 1fr 18px;gap:6px 16px}.report>span:nth-of-type(2){grid-column:1/3;grid-row:2}.report>svg{grid-column:3;grid-row:1}.interview{display:grid;max-width:none}.planHead{grid-template-columns:1fr;gap:18px}}
+@media(max-width:800px){.workspace{--top:60px}.toolbar,.lockup{height:60px}.toolbar{padding-inline:8px 12px}.workspace .wrap{width:calc(100% - 40px)}}
+@media(max-width:740px){
+  .accountPage,.intake{--head:68px}
+  .accountGrid,.interview{display:flex;flex-direction:column;align-items:stretch;gap:32px;min-height:0;padding:24px 0 32px;width:calc(100% - 2*var(--o-edge))}
+  .accountGrid form{width:100%}
+  .accountVisual{min-height:0;height:auto;padding:18px;grid-template-columns:minmax(0,1fr);justify-items:center}
+  .accountSteps{font-size:14px;gap:7px}.accountSteps i{flex-basis:20px;margin:0}
+}
+@media(max-width:600px){
+  .person{grid-template-columns:40px 1fr 18px}.approvals,.directory{padding:4px 16px}.title{margin:26px 0 20px}.workspace h1{font-size:32px}.title .muted{font-size:15px}
+  .strGrid article{display:block}.strGrid article>button{width:36px}
+  .directory .issueRow>.primary{width:100%}
+  .goal,.planHead{padding:22px 20px}.goal h2{font-size:20px}
+  .workspace dialog:has(.staff){border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){.workspace dialog:has(.staff),.shot{animation:none}}

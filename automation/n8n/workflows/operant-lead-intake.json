@@ -1,0 +1,221 @@
+{
+  "name": "Operant: lead intake",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Lead intake\nA website form posts a lead. It is checked, scored and handed to a person with a draft reply.\n\nNothing is sent to the lead: the owner approves every message, as in Operant.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "decc23ab-bae2-5c9e-980e-e0a63579fb7e",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "operant-lead",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "51046987-3490-566e-877d-e3acc37d2cff",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6e08050c-a5a6-5043-8f19-9aadfb14f5cf"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || {};\nconst text = (v, max) => String(v ?? '').replace(/\\s+/g, ' ').trim().slice(0, max);\nconst lead = { name: text(body.name, 80), email: text(body.email, 120).toLowerCase(), company: text(body.company, 80), need: text(body.need, 600) };\nconst valid = Boolean(lead.name && lead.need && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(lead.email));\nconst score = (lead.company ? 1 : 0) + (lead.need.length > 60 ? 1 : 0) + (/\\b(price|quote|budget|start|today|urgent)\\b/i.test(lead.need) ? 1 : 0);\nreturn [{ json: { valid, score, priority: ['low', 'normal', 'high', 'high'][score], lead } }];"
+      },
+      "id": "bb79a1d5-eac3-5765-8d66-d2ea92a8826f",
+      "name": "Check and score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "ba385935-867d-5d83-b08e-bd0271414544",
+      "name": "Is complete",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ received: true }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "2456fef2-b378-5e22-afd0-123e7d1aa603",
+      "name": "Thank the lead",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const safe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst { lead, priority } = $('Check and score').first().json;\nconst draft = `Hello ${lead.name}, thank you for writing to us. We read your request and would like to understand it better. Is there a good time to talk this week?`;\nreturn [{ json: { text: [`*New ${priority} priority lead: ${safe(lead.name)}*`, safe(lead.company), safe(lead.need), '', '*Draft reply, not sent:*', safe(draft)].filter((l, i) => l || i > 2).join('\\n') } }];"
+      },
+      "id": "f794a8da-8931-5166-ac95-42c2197b8223",
+      "name": "Draft for approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "2fbb0a4e-36b9-5fb5-9d6f-7c0cd58b7a6b",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'Name, a valid email and what you need are required.' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "60ca6000-cbde-53c5-a631-6e9fae1a1a7d",
+      "name": "Ask to correct",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check and score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check and score": {
+      "main": [
+        [
+          {
+            "node": "Is complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is complete": {
+      "main": [
+        [
+          {
+            "node": "Thank the lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask to correct",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thank the lead": {
+      "main": [
+        [
+          {
+            "node": "Draft for approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft for approval": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

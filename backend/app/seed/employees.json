@@ -1,0 +1,1165 @@
+[
+  {
+    "id": "EMP-01",
+    "name": "Anvesh",
+    "designation": "Repository Analyst",
+    "department": "Repository Security",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Mapping the commerce platform repository",
+    "currentActivity": "Sorting config, build and export files so the riskiest are checked first",
+    "profile": "Specializes in rapid structural profiling of polyglot repositories, identifying high-risk configuration hubs, deployment pipelines, and untracked data exports.",
+    "responsibilities": [
+      "Analyze complete repository trees and module boundaries",
+      "Classify sensitive configuration, infra, and export files",
+      "Prepare prioritized file manifests for secret and code scanners"
+    ],
+    "skills": [
+      "AST Structure Mapping",
+      "Monorepo Topology",
+      "IaC Discovery",
+      "Dependency Profiling"
+    ],
+    "tools": [
+      "list_files",
+      "read_file",
+      "search_code",
+      "scan_repository"
+    ],
+    "permissions": [
+      "repo:read",
+      "metadata:index",
+      "queue:dispatch"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Repository Security",
+    "deskPosition": [
+      -13.6,
+      0,
+      -1.4
+    ],
+    "deskRotation": -1.5707963267948966,
+    "seatLabel": "RS-01",
+    "completedTasks": 412,
+    "findingsCount": 84,
+    "precisionRate": 98.4,
+    "avgResponseSec": 3.1,
+    "lastActiveAt": "2 min ago",
+    "recentWork": [
+      {
+        "id": "w-101",
+        "summary": "Mapped the commerce platform repository",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "verified"
+      },
+      {
+        "id": "w-102",
+        "summary": "Marked infra/docker and data/exports as sensitive",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "escalated"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#C89B78",
+      "hairColor": "#1E1A18",
+      "hairStyle": "short",
+      "jacketColor": "#2E3138",
+      "shirtColor": "#EAE8E3",
+      "trouserColor": "#212228",
+      "accentColor": "#5E4B73",
+      "gender": "male",
+      "heightScale": 1.01,
+      "hasGlasses": true
+    }
+  },
+  {
+    "id": "EMP-02",
+    "name": "Guhya",
+    "designation": "Secret Hunter",
+    "department": "Secret Intelligence",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Checking billing and infra files for live keys",
+    "currentActivity": "Comparing AWS, Stripe and GitHub key formats against the config files",
+    "profile": "Combines curated regular expressions, Shannon entropy thresholds, and custom enterprise detection rules to surface exposed credentials without storing raw values.",
+    "responsibilities": [
+      "Detect API keys, passwords, tokens, and private keys",
+      "Apply Shannon entropy analysis to unpatterned high-entropy strings",
+      "Mask every detected credential value at ingestion time"
+    ],
+    "skills": [
+      "Regex Engineering",
+      "Entropy Scoring",
+      "Key Patterns",
+      "Credential Fingerprinting"
+    ],
+    "tools": [
+      "find_secrets",
+      "search_code",
+      "read_file"
+    ],
+    "permissions": [
+      "repo:read_masked",
+      "findings:write",
+      "masking:enforce"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Secret Intelligence",
+    "deskPosition": [
+      -13.2,
+      0,
+      7.2
+    ],
+    "deskRotation": 0,
+    "seatLabel": "SI-01",
+    "completedTasks": 538,
+    "findingsCount": 147,
+    "precisionRate": 96.2,
+    "avgResponseSec": 2.4,
+    "lastActiveAt": "1 min ago",
+    "recentWork": [
+      {
+        "id": "w-201",
+        "summary": "Found live keys in the billing and infra files",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "verified"
+      },
+      {
+        "id": "w-202",
+        "summary": "Hid every key before sharing the results",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "resolved"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E6C2AD",
+      "hairColor": "#5B3E2B",
+      "hairStyle": "bun",
+      "jacketColor": "#2D1B3D",
+      "shirtColor": "#F3F1ED",
+      "trouserColor": "#25232A",
+      "accentColor": "#B8E635",
+      "gender": "female",
+      "heightScale": 0.96
+    }
+  },
+  {
+    "id": "EMP-03",
+    "name": "Varga",
+    "designation": "Data Classifier",
+    "department": "Code Analysis",
+    "group": "core",
+    "status": "online",
+    "currentTask": "Classifying the customer export in data/exports",
+    "currentActivity": "Four customer records with ID numbers should not be in source control",
+    "profile": "Identifies personally identifiable information, financial records, and confidential business documents across source code, CSV exports, PDFs, and object storage.",
+    "responsibilities": [
+      "Detect PII and confidential records across structured and unstructured files",
+      "Assign data classification tiers (Restricted, Confidential, Internal)",
+      "Coordinate retention alerts with Compliance Officer"
+    ],
+    "skills": [
+      "PII Classification",
+      "Document Parsing",
+      "Data Loss Prevention",
+      "GDPR Mapping"
+    ],
+    "tools": [
+      "find_personal_data",
+      "search_code"
+    ],
+    "permissions": [
+      "documents:read_masked",
+      "findings:write",
+      "classification:tag"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Code Analysis",
+    "deskPosition": [
+      -9.2,
+      0,
+      1.8
+    ],
+    "deskRotation": 1.5707963267948966,
+    "seatLabel": "CA-02",
+    "completedTasks": 294,
+    "findingsCount": 62,
+    "precisionRate": 97.1,
+    "avgResponseSec": 4,
+    "lastActiveAt": "4 min ago",
+    "recentWork": [
+      {
+        "id": "w-301",
+        "summary": "Marked the customer export as restricted",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "escalated"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#B58362",
+      "hairColor": "#181515",
+      "hairStyle": "waves",
+      "jacketColor": "#48454D",
+      "shirtColor": "#E9E6E0",
+      "trouserColor": "#1E1D22",
+      "accentColor": "#5E4B73",
+      "gender": "female",
+      "heightScale": 0.95
+    }
+  },
+  {
+    "id": "EMP-04",
+    "name": "Satya",
+    "designation": "Verification Specialist",
+    "department": "Secret Intelligence",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Separating real keys from documentation examples",
+    "currentActivity": "The example AWS key in the onboarding guide is safe to ignore",
+    "profile": "Distinguishes live production credentials from documentation placeholders, test fixtures, and example templates to keep security teams focused on real risk.",
+    "responsibilities": [
+      "Analyze surrounding AST context, filenames, and placeholder keywords",
+      "Reduce alert fatigue by accurately labeling false positives",
+      "Document transparent verification reasoning for every decision"
+    ],
+    "skills": [
+      "False-Positive Reduction",
+      "Context Modeling",
+      "Syntax Heuristics",
+      "Signal Triage"
+    ],
+    "tools": [
+      "list_examples",
+      "read_file"
+    ],
+    "permissions": [
+      "findings:read",
+      "findings:verify"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Secret Intelligence",
+    "deskPosition": [
+      -9.4,
+      0,
+      7.2
+    ],
+    "deskRotation": 0,
+    "seatLabel": "SI-02",
+    "completedTasks": 615,
+    "findingsCount": 41,
+    "precisionRate": 99.1,
+    "avgResponseSec": 2.8,
+    "lastActiveAt": "1 min ago",
+    "recentWork": [
+      {
+        "id": "w-401",
+        "summary": "Cleared the example keys in .env.example and the docs",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "resolved"
+      },
+      {
+        "id": "w-402",
+        "summary": "Confirmed the billing AWS key is a real one",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#7B543E",
+      "hairColor": "#1A1614",
+      "hairStyle": "crop",
+      "jacketColor": "#3A3B40",
+      "shirtColor": "#DCE0E5",
+      "trouserColor": "#1F2024",
+      "accentColor": "#5E4B73",
+      "gender": "male",
+      "heightScale": 1.04,
+      "hasGlasses": false
+    }
+  },
+  {
+    "id": "EMP-05",
+    "name": "Bodh",
+    "designation": "Code Intelligence",
+    "department": "Code Analysis",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Reviewing the session handler",
+    "currentActivity": "The account lookup builds SQL from user input",
+    "profile": "Reviews source code architecture and data-flow relationships to surface SQL injection vectors, insecure deserialization, disabled TLS verification, and weak cryptography.",
+    "responsibilities": [
+      "Parse code ASTs for insecure implementation patterns",
+      "Trace untrusted user input to dangerous execution sinks",
+      "Highlight risky code alongside secret exposure points"
+    ],
+    "skills": [
+      "Static Analysis",
+      "Code Patterns",
+      "Data-Flow Tracing",
+      "Secure Coding"
+    ],
+    "tools": [
+      "review_code",
+      "read_file",
+      "search_code"
+    ],
+    "permissions": [
+      "repo:read",
+      "findings:write"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Code Analysis",
+    "deskPosition": [
+      -9.2,
+      0,
+      -1.4
+    ],
+    "deskRotation": 1.5707963267948966,
+    "seatLabel": "CA-01",
+    "completedTasks": 367,
+    "findingsCount": 93,
+    "precisionRate": 97.6,
+    "avgResponseSec": 3.7,
+    "lastActiveAt": "2 min ago",
+    "recentWork": [
+      {
+        "id": "w-501",
+        "summary": "Found unsafe SQL and MD5 password hashing in the session handler",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E0BA9B",
+      "hairColor": "#1A1A1D",
+      "hairStyle": "parted",
+      "jacketColor": "#25282E",
+      "shirtColor": "#F1EFEA",
+      "trouserColor": "#1D1F24",
+      "accentColor": "#5E4B73",
+      "gender": "male",
+      "heightScale": 0.99,
+      "hasGlasses": true
+    }
+  },
+  {
+    "id": "EMP-06",
+    "name": "Smriti",
+    "designation": "Git Historian",
+    "department": "Repository Security",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Tracing the Slack token removed in 7c04e12",
+    "currentActivity": "It is gone from main but still in the history",
+    "profile": "Examines repository commit graphs, reflogs, and historical diffs to catch credentials that were removed from HEAD yet remain accessible in Git history.",
+    "responsibilities": [
+      "Sweep historical commit diffs for previously committed secrets",
+      "Attribute exposure introduction and removal timestamps",
+      "Recommend credential rotation and history rewrite scope"
+    ],
+    "skills": [
+      "Git Internals",
+      "Diff Forensics",
+      "Timeline Reconstruction",
+      "Commit Attribution"
+    ],
+    "tools": [
+      "git_history",
+      "read_file"
+    ],
+    "permissions": [
+      "git:read_history",
+      "findings:write"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Repository Security",
+    "deskPosition": [
+      -13.6,
+      0,
+      1.8
+    ],
+    "deskRotation": -1.5707963267948966,
+    "seatLabel": "RS-02",
+    "completedTasks": 289,
+    "findingsCount": 54,
+    "precisionRate": 98.8,
+    "avgResponseSec": 4.5,
+    "lastActiveAt": "3 min ago",
+    "recentWork": [
+      {
+        "id": "w-601",
+        "summary": "Found a deleted Slack token in commit 7c04e12",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "escalated"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#EDD0BE",
+      "hairColor": "#A98A64",
+      "hairStyle": "bob",
+      "jacketColor": "#514E4A",
+      "shirtColor": "#F5F3EE",
+      "trouserColor": "#2B2A28",
+      "accentColor": "#5E4B73",
+      "gender": "female",
+      "heightScale": 0.97
+    }
+  },
+  {
+    "id": "EMP-07",
+    "name": "Sambandh",
+    "designation": "Correlation Analyst",
+    "department": "Exposure Intelligence",
+    "group": "core",
+    "status": "collaborating",
+    "currentTask": "Tracking where the billing database password is reused",
+    "currentActivity": "Same password in config.ts and the payments deployment",
+    "profile": "Correlates masked credential fingerprints across multiple repositories, manifests, scripts, and commits to uncover systemic credential reuse and blast radius.",
+    "responsibilities": [
+      "Group identical masked fingerprints across files and environments",
+      "Build cross-service exposure dependency graphs",
+      "Flag shared production secrets requiring coordinated rotation"
+    ],
+    "skills": [
+      "Graph Correlation",
+      "Fingerprint Clustering",
+      "Blast-Radius Analysis"
+    ],
+    "tools": [
+      "find_reused_keys",
+      "search_code"
+    ],
+    "permissions": [
+      "findings:read",
+      "graph:write"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Exposure Intelligence",
+    "deskPosition": [
+      9.4,
+      0,
+      1.8
+    ],
+    "deskRotation": -1.5707963267948966,
+    "seatLabel": "EI-01",
+    "completedTasks": 318,
+    "findingsCount": 72,
+    "precisionRate": 97.9,
+    "avgResponseSec": 3.4,
+    "lastActiveAt": "1 min ago",
+    "recentWork": [
+      {
+        "id": "w-701",
+        "summary": "Matched the same database password in two services",
+        "timestamp": "{{scan:120|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#C29472",
+      "hairColor": "#1E1A18",
+      "hairStyle": "short",
+      "jacketColor": "#2B2B33",
+      "shirtColor": "#E8E6E1",
+      "trouserColor": "#1C1C21",
+      "accentColor": "#B8E635",
+      "gender": "male",
+      "heightScale": 1.02
+    }
+  },
+  {
+    "id": "EMP-08",
+    "name": "Jagrit",
+    "designation": "Risk Assessor",
+    "department": "Risk Investigation",
+    "group": "core",
+    "status": "collaborating",
+    "currentTask": "Ranking open issues for the release review",
+    "currentActivity": "Billing credentials first, then the privileged container",
+    "profile": "Synthesizes verification confidence, credential privilege, public reachability, and correlation density into defensible enterprise risk scores.",
+    "responsibilities": [
+      "Calculate severity and confidence metrics for each finding",
+      "Rank exposures for executive remediation priority",
+      "Explain risk rationale clearly in audit-ready language"
+    ],
+    "skills": [
+      "CVSS Modeling",
+      "Risk Scoring",
+      "Threat Prioritization",
+      "Scikit-learn"
+    ],
+    "tools": [
+      "list_findings",
+      "map_impact"
+    ],
+    "permissions": [
+      "findings:read",
+      "risk:score"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Risk Investigation",
+    "deskPosition": [
+      9.4,
+      0,
+      -1.4
+    ],
+    "deskRotation": -1.5707963267948966,
+    "seatLabel": "RI-01",
+    "completedTasks": 404,
+    "findingsCount": 68,
+    "precisionRate": 98.2,
+    "avgResponseSec": 2.9,
+    "lastActiveAt": "1 min ago",
+    "recentWork": [
+      {
+        "id": "w-801",
+        "summary": "Put the billing credentials at the top of the list",
+        "timestamp": "{{scan:120|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E8C5B0",
+      "hairColor": "#3A2A22",
+      "hairStyle": "parted",
+      "jacketColor": "#4A3B56",
+      "shirtColor": "#F3F1ED",
+      "trouserColor": "#232028",
+      "accentColor": "#5E4B73",
+      "gender": "female",
+      "heightScale": 0.97,
+      "hasGlasses": true
+    }
+  },
+  {
+    "id": "EMP-09",
+    "name": "Drishti",
+    "designation": "Exposure Investigator",
+    "department": "Exposure Intelligence",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Working out who is affected by the billing password",
+    "currentActivity": "Three gateway replicas connect with it today",
+    "profile": "Investigates which applications, clusters, customer datasets, and third-party accounts may be affected by each confirmed exposure.",
+    "responsibilities": [
+      "Map affected applications, namespaces, and environments",
+      "Estimate data and service exposure radius",
+      "Prepare containment briefs for Incident Response"
+    ],
+    "skills": [
+      "Impact Analysis",
+      "Service Topology",
+      "Cloud Asset Mapping"
+    ],
+    "tools": [
+      "map_impact",
+      "list_findings"
+    ],
+    "permissions": [
+      "inventory:read",
+      "findings:read",
+      "briefs:write"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Security Monitoring",
+    "deskPosition": [
+      0,
+      0,
+      -6.9
+    ],
+    "deskRotation": 0,
+    "seatLabel": "SOC-02",
+    "completedTasks": 276,
+    "findingsCount": 59,
+    "precisionRate": 96.9,
+    "avgResponseSec": 3.8,
+    "lastActiveAt": "2 min ago",
+    "recentWork": [
+      {
+        "id": "w-901",
+        "summary": "Confirmed three payment gateway replicas are affected",
+        "timestamp": "{{scan:120|time}}",
+        "outcome": "escalated"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#BC8D6B",
+      "hairColor": "#191615",
+      "hairStyle": "bun",
+      "jacketColor": "#232429",
+      "shirtColor": "#E5E3DD",
+      "trouserColor": "#18181D",
+      "accentColor": "#B8E635",
+      "gender": "female",
+      "heightScale": 0.96
+    }
+  },
+  {
+    "id": "EMP-10",
+    "name": "Shodhan",
+    "designation": "Remediation Engineer",
+    "department": "Remediation",
+    "group": "core",
+    "status": "awaiting_approval",
+    "currentTask": "Waiting for your decision on the proposed fixes",
+    "currentActivity": "Fixes are drafted and ready to review",
+    "profile": "Drafts minimal, production-safe unified diffs that externalize secrets to vaults, harden container definitions, and remediate vulnerable queries — strictly gated by human approval.",
+    "responsibilities": [
+      "Generate minimal, auditable remediation patches",
+      "Provide before/after diff review and rollback guidance",
+      "Wait for explicit administrator sign-off before marking applied"
+    ],
+    "skills": [
+      "Patch Generation",
+      "Vault Integration",
+      "Container Hardening",
+      "Parameterized SQL"
+    ],
+    "tools": [
+      "list_fixes",
+      "read_file"
+    ],
+    "permissions": [
+      "repo:propose_patch",
+      "approval:required"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Remediation",
+    "deskPosition": [
+      9.4,
+      0,
+      7.2
+    ],
+    "deskRotation": 0,
+    "seatLabel": "RM-01",
+    "completedTasks": 352,
+    "findingsCount": 0,
+    "precisionRate": 99.4,
+    "avgResponseSec": 4.2,
+    "lastActiveAt": "1 min ago",
+    "recentWork": [
+      {
+        "id": "w-1001",
+        "summary": "Drafted fixes for the billing and container issues",
+        "timestamp": "{{scan:180|time}}",
+        "outcome": "escalated"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E5C4AE",
+      "hairColor": "#6E4B32",
+      "hairStyle": "short",
+      "jacketColor": "#36393E",
+      "shirtColor": "#F2F0EC",
+      "trouserColor": "#222428",
+      "accentColor": "#B8E635",
+      "gender": "male",
+      "heightScale": 1.03
+    }
+  },
+  {
+    "id": "EMP-11",
+    "name": "Prahari",
+    "designation": "Security Guardian",
+    "department": "Security Monitoring",
+    "group": "core",
+    "status": "working",
+    "currentTask": "Watching the main branch for new commits",
+    "currentActivity": "No new secrets since the last push",
+    "profile": "Maintains continuous observation over connected repositories, cloud buckets, and CI pipelines to detect newly introduced exposures and regressions promptly.",
+    "responsibilities": [
+      "Monitor connected branches and pull requests continuously",
+      "Detect regressions of previously resolved exposures",
+      "Trigger delta scans automatically on policy drift"
+    ],
+    "skills": [
+      "Continuous Monitoring",
+      "CI/CD Webhooks",
+      "Drift Detection",
+      "Regression Checks"
+    ],
+    "tools": [
+      "check_connections",
+      "git_history"
+    ],
+    "permissions": [
+      "webhooks:read",
+      "scans:trigger"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Security Monitoring",
+    "deskPosition": [
+      -2.5,
+      0,
+      -6.9
+    ],
+    "deskRotation": 0,
+    "seatLabel": "SOC-01",
+    "completedTasks": 742,
+    "findingsCount": 38,
+    "precisionRate": 98.7,
+    "avgResponseSec": 1.9,
+    "lastActiveAt": "Just now",
+    "recentWork": [
+      {
+        "id": "w-1101",
+        "summary": "Started watching the main branch",
+        "timestamp": "{{scan:180|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#C1906D",
+      "hairColor": "#1B1817",
+      "hairStyle": "crop",
+      "jacketColor": "#1F2127",
+      "shirtColor": "#DCD9D2",
+      "trouserColor": "#18191E",
+      "accentColor": "#B8E635",
+      "gender": "male",
+      "heightScale": 1
+    }
+  },
+  {
+    "id": "EMP-12",
+    "name": "Sutradhar",
+    "designation": "Operations Coordinator",
+    "department": "Executive Intelligence",
+    "group": "core",
+    "status": "collaborating",
+    "currentTask": "Pulling the investigation summary together",
+    "currentActivity": "Following up on fixes that still need a decision",
+    "profile": "Leads the autonomous AI cybersecurity workforce, decomposing executive directives into verifiable multi-agent workflows, resolving conflicts, and briefing administrators.",
+    "responsibilities": [
+      "Decompose administrator commands into coordinated work plans",
+      "Track dependencies and handoffs across all specialized agents",
+      "Consolidate executive summaries and escalate high-severity decisions"
+    ],
+    "skills": [
+      "Multi-Agent Orchestration",
+      "Executive Briefing",
+      "Incident Governance",
+      "Escalation Policy"
+    ],
+    "tools": [
+      "team_status",
+      "read_audit_log"
+    ],
+    "permissions": [
+      "workforce:orchestrate",
+      "reports:publish",
+      "escalation:manage"
+    ],
+    "reportingTo": "Administrator",
+    "deskZone": "Executive Intelligence",
+    "deskPosition": [
+      -12.6,
+      0,
+      -8.2
+    ],
+    "deskRotation": 3.141592653589793,
+    "seatLabel": "EX-01",
+    "completedTasks": 628,
+    "findingsCount": 19,
+    "precisionRate": 99.6,
+    "avgResponseSec": 2.2,
+    "lastActiveAt": "Just now",
+    "recentWork": [
+      {
+        "id": "w-1201",
+        "summary": "Ran the pre-release security check",
+        "timestamp": "{{scan:180|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#BE8E6B",
+      "hairColor": "#181515",
+      "hairStyle": "bob",
+      "jacketColor": "#2D1B3D",
+      "shirtColor": "#F7F6F3",
+      "trouserColor": "#1E1B24",
+      "accentColor": "#B8E635",
+      "gender": "female",
+      "heightScale": 0.98
+    }
+  },
+  {
+    "id": "EMP-13",
+    "name": "Megha",
+    "designation": "Cloud Security Engineer",
+    "department": "Cloud and Infrastructure Security",
+    "group": "enterprise",
+    "status": "online",
+    "currentTask": "Reviewing payments-gateway container settings",
+    "currentActivity": "The container runs privileged and does not need to",
+    "profile": "Hardens AWS, Azure, GCP, Docker, and Kubernetes environments by identifying privileged containers, over-broad IAM policies, and unencrypted service links.",
+    "responsibilities": [
+      "Audit Terraform, Dockerfiles, and Kubernetes manifests",
+      "Enforce least-privilege cloud IAM boundaries",
+      "Detect exposed storage buckets and public control planes"
+    ],
+    "skills": [
+      "Kubernetes Hardening",
+      "AWS IAM",
+      "Terraform Security",
+      "Container Defense"
+    ],
+    "tools": [
+      "review_infrastructure",
+      "read_file"
+    ],
+    "permissions": [
+      "cloud:read_config",
+      "infra:propose_fix"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Cloud and Infrastructure Security",
+    "deskPosition": [
+      10.9,
+      0,
+      -8.2
+    ],
+    "deskRotation": 3.141592653589793,
+    "seatLabel": "CI-01",
+    "completedTasks": 241,
+    "findingsCount": 44,
+    "precisionRate": 97.4,
+    "avgResponseSec": 3.6,
+    "lastActiveAt": "5 min ago",
+    "recentWork": [
+      {
+        "id": "w-1301",
+        "summary": "Flagged the privileged payments container",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E3BEAA",
+      "hairColor": "#4A3A2C",
+      "hairStyle": "parted",
+      "jacketColor": "#3C4048",
+      "shirtColor": "#F0EEE9",
+      "trouserColor": "#25272C",
+      "accentColor": "#5E4B73",
+      "gender": "male",
+      "heightScale": 1.03
+    }
+  },
+  {
+    "id": "EMP-14",
+    "name": "Adhikar",
+    "designation": "Identity & Access Specialist",
+    "department": "Cloud and Infrastructure Security",
+    "group": "enterprise",
+    "status": "online",
+    "currentTask": "Reviewing CI token permissions",
+    "currentActivity": "The GitHub sync token can write to every repository",
+    "profile": "Governs authentication flows, service account permissions, SSO federation, and credential rotation hygiene across enterprise platforms.",
+    "responsibilities": [
+      "Review API token scopes and expiration policies",
+      "Detect over-privileged service accounts and root fallbacks",
+      "Design zero-trust access boundaries for AI agents"
+    ],
+    "skills": [
+      "IAM Architecture",
+      "OAuth 2.0 / OIDC",
+      "RBAC Audits",
+      "Zero-Trust Access"
+    ],
+    "tools": [
+      "check_connections",
+      "search_code"
+    ],
+    "permissions": [
+      "iam:read",
+      "policy:recommend"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Cloud and Infrastructure Security",
+    "deskPosition": [
+      14.2,
+      0,
+      -8.2
+    ],
+    "deskRotation": 3.141592653589793,
+    "seatLabel": "CI-02",
+    "completedTasks": 198,
+    "findingsCount": 31,
+    "precisionRate": 98.5,
+    "avgResponseSec": 3.2,
+    "lastActiveAt": "6 min ago",
+    "recentWork": [
+      {
+        "id": "w-1401",
+        "summary": "Reviewed what each CI token can access",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#D4A88A",
+      "hairColor": "#221A17",
+      "hairStyle": "waves",
+      "jacketColor": "#4A4742",
+      "shirtColor": "#F5F4F0",
+      "trouserColor": "#232220",
+      "accentColor": "#5E4B73",
+      "gender": "female",
+      "heightScale": 0.96
+    }
+  },
+  {
+    "id": "EMP-15",
+    "name": "Suchak",
+    "designation": "Threat Intelligence Analyst",
+    "department": "Security Monitoring",
+    "group": "enterprise",
+    "status": "working",
+    "currentTask": "Checking whether the exposed keys have been abused",
+    "currentActivity": "No matches in public paste sites so far",
+    "profile": "Correlates internal vulnerability posture against emerging threat actor techniques, credential-stuffing campaigns, and supply-chain advisories.",
+    "responsibilities": [
+      "Contextualize exposed secret types with known attack vectors",
+      "Monitor dependency and container image advisories",
+      "Brief Risk Investigation on active exploitation trends"
+    ],
+    "skills": [
+      "CTI Synthesis",
+      "MITRE ATT&CK",
+      "Supply-Chain Risk",
+      "Adversary Profiling"
+    ],
+    "tools": [
+      "find_secrets",
+      "list_findings"
+    ],
+    "permissions": [
+      "intel:read",
+      "alerts:enrich"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Security Monitoring",
+    "deskPosition": [
+      2.5,
+      0,
+      -6.9
+    ],
+    "deskRotation": 0,
+    "seatLabel": "SOC-03",
+    "completedTasks": 229,
+    "findingsCount": 27,
+    "precisionRate": 97.2,
+    "avgResponseSec": 4.1,
+    "lastActiveAt": "3 min ago",
+    "recentWork": [
+      {
+        "id": "w-1501",
+        "summary": "Checked how quickly leaked cloud keys get abused",
+        "timestamp": "{{scan:120|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E8C9B8",
+      "hairColor": "#3C322A",
+      "hairStyle": "short",
+      "jacketColor": "#2D2C34",
+      "shirtColor": "#E8E6E0",
+      "trouserColor": "#1E1D23",
+      "accentColor": "#5E4B73",
+      "gender": "male",
+      "heightScale": 1.02,
+      "hasGlasses": true
+    }
+  },
+  {
+    "id": "EMP-16",
+    "name": "Niti",
+    "designation": "Compliance Officer",
+    "department": "Compliance and Incident Response",
+    "group": "enterprise",
+    "status": "online",
+    "currentTask": "Collecting evidence for the SOC 2 review",
+    "currentActivity": "Linking each fix to who approved it",
+    "profile": "Translates technical security findings into regulatory readiness across SOC 2, ISO 27001, GDPR, and internal corporate governance frameworks.",
+    "responsibilities": [
+      "Map exposures to compliance control gaps",
+      "Audit masked-secret handling and approval logs",
+      "Compile board-ready compliance evidence packs"
+    ],
+    "skills": [
+      "SOC 2 Type II",
+      "ISO 27001",
+      "GDPR / DPDP",
+      "Control Mapping"
+    ],
+    "tools": [
+      "read_audit_log",
+      "list_fixes"
+    ],
+    "permissions": [
+      "audit:read",
+      "reports:generate"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Compliance and Incident Response",
+    "deskPosition": [
+      13.4,
+      0,
+      7.2
+    ],
+    "deskRotation": 0,
+    "seatLabel": "CR-01",
+    "completedTasks": 184,
+    "findingsCount": 16,
+    "precisionRate": 99.2,
+    "avgResponseSec": 4.8,
+    "lastActiveAt": "7 min ago",
+    "recentWork": [
+      {
+        "id": "w-1601",
+        "summary": "Confirmed no readable keys in the audit log",
+        "timestamp": "{{scan:60|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#EAC7B4",
+      "hairColor": "#8B684C",
+      "hairStyle": "bob",
+      "jacketColor": "#5A5550",
+      "shirtColor": "#F6F5F1",
+      "trouserColor": "#2B2926",
+      "accentColor": "#5E4B73",
+      "gender": "female",
+      "heightScale": 0.97
+    }
+  },
+  {
+    "id": "EMP-17",
+    "name": "Raksha",
+    "designation": "Incident Response Specialist",
+    "department": "Compliance and Incident Response",
+    "group": "enterprise",
+    "status": "idle",
+    "currentTask": "Preparing the key replacement runbook",
+    "currentActivity": "Billing keys can be swapped without downtime",
+    "profile": "Coordinates rapid containment, credential revocation sequencing, forensic preservation, and post-incident review when critical exposures escalate.",
+    "responsibilities": [
+      "Execute approved containment and revocation runbooks",
+      "Preserve forensic timelines for exposed environments",
+      "Coordinate stakeholder notifications via Slack and email"
+    ],
+    "skills": [
+      "Incident Containment",
+      "Key Rotation Runbooks",
+      "Forensic Preservation"
+    ],
+    "tools": [
+      "list_findings",
+      "list_fixes"
+    ],
+    "permissions": [
+      "incident:read",
+      "runbook:propose"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Compliance and Incident Response",
+    "deskPosition": [
+      13.8,
+      0,
+      1.8
+    ],
+    "deskRotation": 1.5707963267948966,
+    "seatLabel": "CR-02",
+    "completedTasks": 163,
+    "findingsCount": 12,
+    "precisionRate": 98.9,
+    "avgResponseSec": 2.5,
+    "lastActiveAt": "9 min ago",
+    "recentWork": [
+      {
+        "id": "w-1701",
+        "summary": "Drafted the steps to replace the billing keys",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "in_progress"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#BA8B67",
+      "hairColor": "#191716",
+      "hairStyle": "parted",
+      "jacketColor": "#2B2E36",
+      "shirtColor": "#ECEAE5",
+      "trouserColor": "#1E2026",
+      "accentColor": "#5E4B73",
+      "gender": "male",
+      "heightScale": 1
+    }
+  },
+  {
+    "id": "EMP-18",
+    "name": "Anuman",
+    "designation": "Predictive Risk Analyst",
+    "department": "Risk Investigation",
+    "group": "enterprise",
+    "status": "online",
+    "currentTask": "Forecasting where secrets are likely to reappear",
+    "currentActivity": "services/billing has had the most repeat issues",
+    "profile": "Applies statistical trend modeling across historical scan data to anticipate high-risk release windows, hot-spot repositories, and recurring exposure patterns.",
+    "responsibilities": [
+      "Forecast exposure likelihood across upcoming releases",
+      "Identify repositories with elevated secret-regression trends",
+      "Recommend preventive guardrails in CI/CD pipelines"
+    ],
+    "skills": [
+      "Time-Series Modeling",
+      "Scikit-learn",
+      "Trend Forecasting",
+      "Risk Telemetry"
+    ],
+    "tools": [
+      "find_hotspots",
+      "git_history"
+    ],
+    "permissions": [
+      "analytics:read",
+      "forecast:write"
+    ],
+    "reportingTo": "EMP-12",
+    "deskZone": "Risk Investigation",
+    "deskPosition": [
+      13.8,
+      0,
+      -1.4
+    ],
+    "deskRotation": 1.5707963267948966,
+    "seatLabel": "RI-02",
+    "completedTasks": 215,
+    "findingsCount": 22,
+    "precisionRate": 96.7,
+    "avgResponseSec": 4.3,
+    "lastActiveAt": "5 min ago",
+    "recentWork": [
+      {
+        "id": "w-1801",
+        "summary": "Named services/billing as the most likely repeat problem",
+        "timestamp": "{{scan:0|time}}",
+        "outcome": "verified"
+      }
+    ],
+    "appearance": {
+      "skinTone": "#E8CAB5",
+      "hairColor": "#1C1B1E",
+      "hairStyle": "waves",
+      "jacketColor": "#3B3046",
+      "shirtColor": "#F4F2EE",
+      "trouserColor": "#221E26",
+      "accentColor": "#5E4B73",
+      "gender": "female",
+      "heightScale": 0.94
+    }
+  }
+]

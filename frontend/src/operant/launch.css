@@ -1,0 +1,35 @@
+.intake{min-height:100svh;background:var(--o-paper);color:var(--o-ink);font-size:16px;--green:#004c30;--head:76px}
+.intake .accountTop span:not(.ivoryMark){overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:33vw}
+.interview{width:min(90%,1340px);margin:auto;display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center;min-height:calc(100svh - 76px);padding:42px 0}
+.interview.review{display:block;width:min(90%,780px)}
+.interview form{animation:appear .25s ease}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}}
+.phase,.nextRow,.nextRow button,.options button,.launchPlan article{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.phase,.briefLine{font-size:13px;color:var(--o-ink-2);font-weight:550}
+.intake progress,.launchPlan progress{width:100%;height:6px;display:block;appearance:none;border:0;border-radius:9px;margin:11px 0 32px;accent-color:var(--o-brand)}
+.intake progress::-webkit-progress-bar,.launchPlan progress::-webkit-progress-bar{background:var(--o-sunken);border-radius:9px}
+.intake progress::-webkit-progress-value,.launchPlan progress::-webkit-progress-value{background:var(--o-brand);border-radius:9px;transition:width .35s ease}
+.intake h1{font-size:clamp(35px,4.1vw,65px);font-weight:470;letter-spacing:-.055em;line-height:1.08;margin:0 0 26px}
+.intake em{font:italic 1.07em Georgia;color:var(--o-brand-ink)}
+.intake form label,.intake legend{display:block;font-size:16px;font-weight:550;margin:0}
+.intake legend{padding-top:20px}
+.intake input,.intake textarea,.options button,.assignment{background:var(--o-surface);border:1px solid var(--o-line);border-radius:13px;width:100%;padding:15px;margin-top:9px;font:inherit;font-weight:430}
+.intake textarea{min-height:134px;resize:vertical;font-size:16px;line-height:1.5}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.options button{margin:0;text-align:left;min-height:60px}
+.options button[aria-pressed=true]{background:var(--o-brand-soft);border-color:var(--o-brand);color:var(--o-brand-ink);box-shadow:inset 0 0 0 1px}
+.intake form p,.launchPlan p{color:var(--o-ink-2);margin:12px 0;line-height:1.55;overflow-wrap:anywhere}
+.intake .nextRow{margin-top:24px}.nextRow .solid{flex:1;justify-content:center;border-radius:12px}
+.intake form small{display:block;margin-top:15px;color:var(--o-ink-3)}
+.briefLine{text-align:center;overflow-wrap:anywhere}
+.intake form .assignment{margin:14px 0;padding:20px}
+.assignment span{display:block;color:var(--o-ink-3);font-size:14px;margin-top:3px}.assignment textarea{min-height:92px}
+.launchPlan{max-width:850px;margin:0 auto;padding:15px 0 55px}
+.launchPlan h2{font:italic 40px Georgia;color:var(--o-brand-ink)}.launchPlan small{color:var(--o-brand-ink);font-size:14px}
+.launchPlan .phase{margin-top:26px}.launchPlan article{background:var(--o-surface);border:1px solid var(--o-line);padding:20px;gap:18px;border-radius:14px;margin:12px 0}
+.launchPlan article div{flex:1}.launchPlan article h3{font-size:18px;font-weight:550}.launchPlan article p{margin:5px 0}
+.launchPlan article button:first-child{flex:none;width:26px;height:26px;border:1px solid var(--o-line-strong);border-radius:50%;display:grid;place-items:center}
+.launchPlan article button[aria-pressed=true]{background:var(--o-brand);color:white}
+.intake [role=alert]{color:var(--o-danger)}
+@media(max-width:850px){.interview{display:block;max-width:560px}.interview aside{margin-top:30px}.launchPlan article{flex-wrap:wrap}.launchPlan article div{min-width:75%}.launchPlan .link{margin-left:44px}}
+@media(max-width:525px){.options{grid-template-columns:1fr}.options button{min-height:48px}.intake .accountTop span:not(.ivoryMark){display:none}}

@@ -1,0 +1,56 @@
+[project]
+name = "netra-backend"
+version = "2.0.0"
+description = "NETRA's API, security scanner and AI agents"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.16",
+  "boto3>=1.40",
+  "celery>=5.5",
+  "cryptography>=45",
+  "fastapi>=0.115",
+  "gitpython>=3.1.44",
+  "google-adk>=2.17,<3",
+  "httpx>=0.28",
+  "psycopg[binary]>=3.2",
+  "pygments>=2.19",
+  "pymysql>=1.1",
+  "python-dotenv>=1.1",
+  "redis>=5.2",
+  "sqlalchemy>=2.0.40",
+  "tree-sitter>=0.24",
+  "tree-sitter-python>=0.23",
+  "tree-sitter-typescript>=0.23",
+  "uvicorn>=0.34",
+]
+
+[project.optional-dependencies]
+dev = ["bandit>=1.8", "pytest>=8.3", "pytest-asyncio>=1", "ruff>=0.11"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["RUF001", "RUF002", "RUF003", "S311", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"app/agents/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

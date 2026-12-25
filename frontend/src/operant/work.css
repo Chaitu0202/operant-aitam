@@ -1,0 +1,22 @@
+dialog:has(.outputs){width:min(560px,95vw)}
+.outputs{display:grid;gap:14px;min-width:0}
+.outputs>*{min-width:0;overflow-wrap:anywhere}
+.outputs select,.outputs input{display:block;background:var(--o-surface);border:1px solid var(--o-line);padding:11px;width:100%;border-radius:10px;margin:6px 0}
+.outputs label{display:block;font-weight:550}.outputs form{background:var(--o-sunken);padding:16px;border-radius:16px}
+.outputs small{margin:0!important;font-size:12px;color:var(--o-ink-2);display:block}
+.outputs form button{margin-top:12px}
+.outputs .provider,.runStatus{display:flex;justify-content:space-between;color:var(--o-brand-ink);font-size:13px;align-items:center;gap:10px;flex-wrap:wrap}
+.outputs progress{width:100%;height:7px;accent-color:var(--o-brand);margin:0}
+.outputs pre{white-space:pre-wrap;font:14px/1.6 Geist,sans-serif;background:var(--o-sunken);padding:18px;border-radius:15px;user-select:text}
+.outputs .actions{flex-wrap:wrap;margin:0}.outputs [role=alert]{color:var(--o-danger)}
+.outputs .link,.outputs a,.outputs .provider button{text-decoration:underline}
+.outputs .secondary svg{width:16px;height:16px}
+.staff .tabstrip{gap:3px}.staff .tabstrip button{padding-inline:9px}
+.crewMate span{font-size:12px}.crewMate small{font-size:10px}
+@media(max-width:1200px){.crewDock .crewMate b{display:none}}
+@media(max-width:650px){.crewDock .crewMate span{display:block;font-size:11px}.crewDock{width:94%;justify-content:flex-start}.crewMate small{display:none}}
+.crewDock{max-width:94%;overflow-x:auto;scrollbar-width:thin}
+.crewMate[data-busy=true]{position:relative;background:var(--o-brand-soft);overflow:hidden}
+.crewMate[data-busy=true]:after{content:'';position:absolute;bottom:0;left:0;width:48%;height:3px;background:var(--o-brand);animation:workingLine 1.4s ease-in-out infinite alternate}
+@keyframes workingLine{to{transform:translateX(115%)}}
+@media(prefers-reduced-motion:reduce){.crewMate[data-busy=true]:after{animation:none}}

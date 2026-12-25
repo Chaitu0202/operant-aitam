@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "netra",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "start-netra.cmd"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "operant",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "services/operant/src/index.cjs"
+      ],
+      "port": 48125
+    }
+  ]
+}

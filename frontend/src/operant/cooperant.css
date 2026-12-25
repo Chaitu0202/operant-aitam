@@ -1,0 +1,80 @@
+/* Owner / Co-Operant switch and its page. Shared tokens, so night mode follows. */
+.modeSwitch{display:flex;flex:none;padding:3px;border-radius:var(--o-r);background:var(--o-sunken)}
+.workspace .modeSwitch button{display:flex;align-items:center;justify-content:center;gap:7px;height:33px;padding:0 12px;border-radius:7px;background:none;color:var(--o-ink-2);font-size:14px;font-weight:540;white-space:nowrap}
+.workspace .modeSwitch button:hover{color:var(--o-ink)}
+.workspace .modeSwitch button[aria-pressed=true]{background:var(--o-surface);color:var(--o-ink);box-shadow:0 1px 3px #13201a33}
+.workspace .modeSwitch button:last-child[aria-pressed=true]{background:var(--o-brand);color:#fff}
+.modeSwitch svg{width:16px;height:16px;flex:none}
+
+.cooperant{padding-bottom:110px;font-size:15px;color:var(--o-ink)}
+.cooperant h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.cooperant p{margin:0;color:var(--o-ink-2)}
+.coopGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:30px;align-items:start}
+.coopLog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.coopLog select{height:38px;padding:0 10px;border:1px solid var(--o-line-strong);border-radius:var(--o-r);background:var(--o-surface);color:var(--o-ink);font-size:14px}
+.coopLog ol{list-style:none;margin:0;padding:0}
+.coopLog li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--o-line)}
+.coopLog li>svg{width:18px;height:18px;margin-top:2px;color:var(--o-ink-3)}
+.coopLog .approved>svg{color:var(--o-brand-ink)}.coopLog .held>svg{color:var(--o-warn)}
+.coopLog strong{font-weight:560;overflow-wrap:anywhere}.coopLog li p{font-size:14px;margin-top:2px}
+.coopLog time{font-size:13px;color:var(--o-ink-3);font-variant-numeric:tabular-nums;line-height:22px}
+.coopLog li .link{grid-column:2;justify-self:start}
+.coopEmpty{padding:22px 0;border-top:1px solid var(--o-line)}
+.coopRules ul{margin:8px 0 24px;padding-left:18px;color:var(--o-ink-2);display:grid;gap:6px}
+.coopRules li::marker{color:var(--o-ink-3)}
+.coopRules .secondary{width:100%;justify-content:center;margin-bottom:16px}
+.coopRules small{display:block;color:var(--o-ink-3);font-size:13px;line-height:1.5}
+.heldWhy{margin-top:4px;color:var(--o-warn)!important;font-size:14px}
+
+@media(max-width:1000px){.coopGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){.toolbar .modeSwitch span{display:none}.workspace .toolbar .modeSwitch button{width:38px;padding:0}}
+@media(max-width:600px){.toolbar:has(.modeSwitch) .officeName img{display:none}}
+
+.coopLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.coopLink{display:flex;align-items:center;gap:14px;min-width:0;padding:16px 18px;border:1px solid var(--o-line);border-radius:var(--o-r-lg);background:var(--o-surface)}
+.coopLink>svg{flex:none;width:20px;height:20px;color:var(--o-ink-3)}.coopLink.on>svg{color:var(--o-brand-ink)}.coopLink.error>svg{color:var(--o-warn)}
+.coopLink>div{min-width:0;margin-right:auto}.coopLink strong{font-weight:580}.coopLink p{font-size:14px;overflow-wrap:anywhere}
+.coopLink button{flex:none}
+.coopWork{margin-top:30px}.coopWork h2{margin-bottom:8px}
+.coopWork button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;border-top:1px solid var(--o-line);text-align:left}
+.coopWork button:hover strong{text-decoration:underline;text-underline-offset:3px}
+.coopWork svg{flex:none;width:17px;height:17px;color:var(--o-ink-3)}.coopWork svg:first-child{color:var(--o-brand-ink);animation:coopSpin 1.2s linear infinite}
+.coopWork span{min-width:0;margin-right:auto}.coopWork strong{display:block;font-weight:560}.coopWork small{display:block;color:var(--o-ink-2);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coopWork em{flex:none;font-style:normal;font-size:13px;color:var(--o-ink-3);font-variant-numeric:tabular-nums}
+@keyframes coopSpin{to{transform:rotate(1turn)}}
+.workspace .bar .mic{display:grid;place-items:center;flex:none;width:38px;height:38px;background:none;color:var(--o-ink-2)}
+.workspace .bar .mic:hover{background:var(--o-sunken)}.workspace .bar .mic.on{background:var(--o-brand);color:#fff;animation:coopPulse 2s ease-out infinite}
+.bar .mic svg{width:18px;height:18px;margin:0;color:inherit}
+@keyframes coopPulse{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--o-brand) 45%,transparent)}to{box-shadow:0 0 0 11px transparent}}
+.voiceNote{width:fit-content;max-width:100%;margin:0 auto 8px;padding:8px 14px;border-radius:var(--o-r);background:var(--o-ink);color:var(--o-paper);font-size:14px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.coopWork svg:first-child,.workspace .bar .mic.on{animation:none}}
+
+/* The 3D office with Co-Operant in it, and the team's conversation beside it. */
+.coopFloor{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:clamp(430px,calc(100dvh - 305px),720px);border:1px solid var(--o-line);border-radius:var(--o-r-lg);background:var(--o-surface);overflow:hidden}
+.coopOffice{position:relative;min-width:0;overflow:hidden;isolation:isolate}
+.coopOffice .cameraBar{top:14px;right:14px;bottom:auto;left:auto;padding:4px;border:1px solid var(--o-line);border-radius:14px;background:var(--glass);color:var(--o-ink)}
+.coopOffice .cameraBar button{display:none}
+.coopOffice .cameraBar label{position:relative;display:flex;height:34px;padding:0 12px;border:0;border-radius:var(--o-r);background:none;backdrop-filter:none;color:inherit;font-size:14px}
+.coopTeam{display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--o-line)}
+.coopTeam header{padding:18px 20px 16px;border-bottom:1px solid var(--o-line)}
+.coopTeam header p{margin-top:4px;font-size:14px;line-height:1.45}
+.coopTeam header h2{color:var(--o-brand-ink)}.coopTeam header.is-calm h2{color:var(--o-ink)}.coopTeam header.is-worry h2{color:var(--o-warn)}
+.coopTurns{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:18px 20px;scrollbar-width:thin}
+.coopTurns p:first-child{margin-top:auto}
+.cooperant .coopTurns p{font-size:15px;line-height:1.45;color:var(--o-ink);overflow-wrap:anywhere;animation:coopIn .3s ease-out}
+.coopTurns strong{display:block;font-size:13px;font-weight:560;color:var(--o-ink-3)}.coopTurns .coop strong{color:var(--o-brand-ink)}
+.cooperant .coopTurns .coopEmptyTalk{color:var(--o-ink-2)}
+@keyframes coopIn{from{opacity:0;transform:translateY(6px)}}
+.coopTeam footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--o-line);color:var(--o-ink-2);font-size:14px;font-variant-numeric:tabular-nums}
+.coopOff{display:grid;gap:18px;align-content:end;justify-items:start;flex:1;padding:20px}.coopOff p{line-height:1.5}
+@media(max-width:1000px){.coopFloor{grid-template-columns:minmax(0,1fr);height:auto}.coopOffice{height:clamp(300px,46dvh,440px)}.coopTeam{border-left:0;border-top:1px solid var(--o-line)}.coopTurns{flex:none;height:250px}}
+@media(prefers-reduced-motion:reduce){.cooperant .coopTurns p{animation:none}}
+.coopLink select{display:block;max-width:100%;height:32px;margin-top:2px;padding:0;border:0;background:none;color:var(--o-ink-2);font-size:14px;text-overflow:ellipsis}
+.coopLink select option{background:var(--o-surface);color:var(--o-ink)}
+.coopSetup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px;padding:24px;border-radius:var(--o-r-lg);background:var(--o-sunken)}
+.coopSetup p{margin-top:10px;font-size:14px;line-height:1.5}
+.coopKeys{display:grid;gap:14px;align-content:start;justify-items:start}.coopKeys form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
+.coopKeys label{grid-column:1/-1;font-size:14px;color:var(--o-ink-2)}
+.coopKeys input{min-width:0;height:42px;padding:0 12px;border:1px solid var(--o-line-strong);border-radius:var(--o-r);background:var(--o-surface);color:var(--o-ink)}
+.coopKeys small{color:var(--o-ink-3);font-size:13px}.cooperant .coopError{margin:0;color:var(--o-danger)}
+@media(max-width:850px){.coopSetup{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}}

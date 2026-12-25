@@ -1,0 +1,123 @@
+# The full setup: app, scan worker, PostgreSQL and Redis. Settings come from .env, see .env.example.
+
+x-netra: &netra
+  build: .
+  image: netra:2
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  environment: &settings
+    DATABASE_URL: postgresql+psycopg://netra:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/netra
+    REDIS_URL: redis://redis:6379/0
+    NETRA_STORAGE_KEY: ${NETRA_STORAGE_KEY:?Set NETRA_STORAGE_KEY in .env}
+    NETRA_PASSWORD: ${NETRA_PASSWORD:?Set NETRA_PASSWORD in .env}
+    NETRA_VIEWER_PASSWORD: ${NETRA_VIEWER_PASSWORD:-}
+    NETRA_ENGINES: ${NETRA_ENGINES:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GEMINI_MODEL: ${GEMINI_MODEL:-}
+    GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    GITLAB_TOKEN: ${GITLAB_TOKEN:-}
+    GITLAB_URL: ${GITLAB_URL:-}
+    BITBUCKET_TOKEN: ${BITBUCKET_TOKEN:-}
+    NETRA_CHECK_MINUTES: ${NETRA_CHECK_MINUTES:-}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+    AWS_REGION: ${AWS_REGION:-}
+    AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+    AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+    AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+    AZURE_SUBSCRIPTION_ID: ${AZURE_SUBSCRIPTION_ID:-}
+    POSTGRES_CHECK_URL: ${POSTGRES_CHECK_URL:-}
+    MYSQL_CHECK_URL: ${MYSQL_CHECK_URL:-}
+    ATLAS_PUBLIC_KEY: ${ATLAS_PUBLIC_KEY:-}
+    ATLAS_PRIVATE_KEY: ${ATLAS_PRIVATE_KEY:-}
+    ATLAS_PROJECT_ID: ${ATLAS_PROJECT_ID:-}
+    DOCKER_USERNAME: ${DOCKER_USERNAME:-}
+    DOCKER_TOKEN: ${DOCKER_TOKEN:-}
+    DOCKER_REGISTRY: ${DOCKER_REGISTRY:-}
+    TFC_TOKEN: ${TFC_TOKEN:-}
+    TFC_ORGANIZATION: ${TFC_ORGANIZATION:-}
+    SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    TEAMS_WEBHOOK_URL: ${TEAMS_WEBHOOK_URL:-}
+    N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+    N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:-}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    EMAIL_TO: ${EMAIL_TO:-}
+    BOLNA_API_KEY: ${BOLNA_API_KEY:-}
+    BOLNA_AGENT_ID: ${BOLNA_AGENT_ID:-}
+
+services:
+  app:
+    <<: *netra
+    # This computer only. Put a web server with HTTPS in front before opening it to others.
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["files:/data"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  migrate:
+    <<: *netra
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    healthcheck: { disable: true }
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    <<: *netra
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel", "warning", "--concurrency", "2"]
+    healthcheck: { disable: true }
+    depends_on:
+      redis: { condition: service_healthy }
+
+  # Optional: docker compose --profile automation up. Workflows to import are in automation/n8n/workflows.
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-stable}
+    profiles: ["automation"]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      NETRA_URL: http://app:3000
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      # The workflows read the two addresses above.
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      GENERIC_TIMEZONE: ${TIMEZONE:-Asia/Kolkata}
+    volumes: ["n8n:/home/node/.n8n"]
+    depends_on:
+      app: { condition: service_healthy }
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: netra
+      POSTGRES_DB: netra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netra"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # Queue only: nothing in it needs to survive a restart.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  database:
+  files:
+  n8n:
